@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savoria — Fine Dining Experience</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant:ital,wght@1,300;1,400;1,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="static/css/home.css">
+
+</head>
+
+<body>
+
+  <!-- ══ OVERLAY ══ -->
+  <div id="overlay" onclick="closeAll()" style="position:fixed;inset:0;z-index:1050;background:rgba(15,26,18,.35);
+            opacity:0;pointer-events:none;backdrop-filter:blur(2px);transition:opacity .3s;"></div>
+
+  <!-- ══ MOBILE MENU ══ -->
+  <div id="mobileMenu" style="position:fixed;inset:0;z-index:1100;background:var(--ink);
+            display:none;flex-direction:column;padding:40px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;">
+      <div>
+        <span
+          style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.01em;">
+          Sav<em style="font-weight:300;font-style:italic;color:var(--orange)">o</em>ria
+        </span>
+        <p
+          style="font-family:'Cormorant',serif;font-style:italic;font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(249,115,22,.5);margin-top:2px;">
+          Fine Dining</p>
+      </div>
+      <button onclick="toggleMenu()" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.1);
+                   background:transparent;color:rgba(255,255,255,.5);cursor:pointer;font-size:16px;">✕</button>
+    </div>
+    <div
+      style="height:1px;background:linear-gradient(90deg,transparent,rgba(30,122,60,.4),transparent);margin-bottom:28px;">
+    </div>
+    <ul style="display:flex;flex-direction:column;gap:4px;flex:1;">
+      <li><a href="/" onclick="toggleMenu()"
+          style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;text-decoration:none;">Home</a>
+      </li>
+      <li><a href="menu.html" onclick="toggleMenu()"
+          style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;text-decoration:none;">Menu</a>
+      </li>
+      <li><a href="about.html" onclick="toggleMenu()"
+          style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;text-decoration:none;">About</a>
+      </li>
+      <li><a href="reserve.html" onclick="toggleMenu()"
+          style="display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;text-decoration:none;">Reserve</a>
+      </li>
+      <li><a href="contact.html" onclick="toggleMenu()"
+          style="display:block;padding:16px 0;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;text-decoration:none;">Contact</a>
+      </li>
+    </ul>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;">
+      <a href="reserve.html" onclick="toggleMenu()" class="btn-orange"
+        style="justify-content:center;padding:16px;border-radius:8px;">
+        <i class="fa-regular fa-calendar-check"></i> Book a Table
+      </a>
+      <p style="text-align:center;font-size:11px;color:rgba(255,255,255,.25);padding-top:4px;">📞 +1 (555) 920-4200 ·
+        Mon–Sun 12–11pm</p>
+    </div>
+  </div>
+
+  <!-- ══ CART MODAL ══ -->
+  <div id="cartModal">
+    <div id="cartBackdrop" onclick="toggleCart()"></div>
+    <div id="cartPanel">
+      <!-- Drag handle (mobile) -->
+      <div class="md-hidden" style="display:flex;justify-content:center;padding:12px 0 0;" id="dragHandleWrap">
+        <div class="cart-drag-handle"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="cart-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:12px;background:var(--green-faint);
+                      display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-bag-shopping" style="color:var(--green);font-size:15px;"></i>
+            </div>
+            <div>
+              <h2 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--ink);">Your
+                Order</h2>
+              <p style="font-size:11px;color:var(--stone);margin-top:2px;" id="cartSubtitle">Table 7 · Dine In</p>
+            </div>
+          </div>
+          <button onclick="toggleCart()" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--fog);
+                       background:var(--ivory);cursor:pointer;color:var(--stone);font-size:14px;
+                       display:flex;align-items:center;justify-content:center;transition:background .2s;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <!-- Order type toggle -->
+        <div class="order-toggle" style="margin-top:14px;">
+          <button id="dineBtn" class="order-btn active" onclick="setOrderType('dine')">
+            <i class="fa-solid fa-utensils" style="margin-right:6px;font-size:9px;"></i> Dine In
+          </button>
+          <button id="takeBtn" class="order-btn" onclick="setOrderType('take')">
+            <i class="fa-solid fa-box" style="margin-right:6px;font-size:9px;"></i> Takeout
+          </button>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="cart-steps">
+        <div class="step-item">
+          <div class="step-circle done"><i class="fa-solid fa-check" style="font-size:10px;"></i></div>
+          <span class="step-label done">Cart</span>
+        </div>
+        <div class="step-line">
+          <div class="step-line-fill" style="width:50%;"></div>
+        </div>
+        <div class="step-item">
+          <div class="step-circle pending" id="step2circle">2</div>
+          <span class="step-label pending" id="step2label">Details</span>
+        </div>
+        <div class="step-line">
+          <div class="step-line-fill" style="width:0%;"></div>
+        </div>
+        <div class="step-item">
+          <div class="step-circle pending">3</div>
+          <span class="step-label pending">Confirm</span>
+        </div>
+      </div>
+
+      <!-- Body (scrollable) -->
+      <div class="cart-body" id="cartScrollBody">
+        <!-- Item count label -->
+        <div style="padding:12px 24px 4px;display:flex;justify-content:space-between;align-items:center;">
+          <span
+            style="font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--ash);">Order
+            Items</span>
+          <span id="itemCountBadge" style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;
+              background:var(--orange-faint);color:var(--orange);border:1px solid var(--orange-pale);">0 items</span>
+        </div>
+
+        <!-- Items container -->
+        <div id="cartItemsContainer"></div>
+
+        <!-- Empty state -->
+        <div id="cartEmpty" class="cart-empty">
+          <div style="font-size:52px;margin-bottom:14px;">🛒</div>
+          <p
+            style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;">
+            Your cart is empty</p>
+          <p style="font-family:'Cormorant',serif;font-style:italic;font-size:14px;color:var(--ash);">Add dishes from
+            the menu to get started</p>
+          <a href="menu.html" onclick="toggleCart()" class="btn-primary"
+            style="margin-top:18px;justify-content:center;">Browse Menu</a>
+        </div>
+
+        <!-- Upsell (hidden until items added) -->
+        <div id="cartUpsell" class="cart-upsell" style="display:none;">
+          <p style="font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+                  color:var(--green);display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+            <i class="fa-solid fa-wand-magic-sparkles" style="font-size:9px;"></i> Pair it with
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;
+                    background:#fff;border-radius:10px;padding:12px;border:1px solid var(--fog);">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:44px;height:44px;border-radius:10px;border:1px solid var(--fog);
+                        background:var(--ivory);display:flex;align-items:center;justify-content:center;
+                        font-size:20px;flex-shrink:0;">🍷</div>
+              <div>
+                <p style="font-size:13px;font-weight:600;color:var(--ink);">Chianti Classico</p>
+                <p style="font-size:10px;font-family:'Cormorant',serif;font-style:italic;color:var(--ash);">2018 ·
+                  Tuscany · 750ml</p>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:3px;">
+                  <i class="fa-solid fa-star" style="font-size:8px;color:var(--orange);"></i>
+                  <span style="font-size:9px;color:var(--ash);">4.8 · 120 orders</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="addToCart('Chianti Classico', 18)" style="font-size:10px;font-weight:700;border:1.5px solid rgba(15,26,18,.15);
+                         padding:7px 13px;border-radius:999px;cursor:pointer;background:transparent;
+                         color:var(--ink);white-space:nowrap;transition:all .2s;">+ $18</button>
+          </div>
+        </div>
+
+        <!-- Special note (hidden until items added) -->
+        <div id="cartNote" class="cart-note-area" style="display:none;">
+          <i class="fa-regular fa-note-sticky" style="color:var(--green);opacity:.7;margin-top:2px;flex-shrink:0;"></i>
+          <textarea rows="2" placeholder="Allergies, preferences, or notes for the kitchen…"></textarea>
+        </div>
+
+        <!-- Table info (hidden until items added) -->
+        <div id="cartMeta" style="padding:0 24px 16px;display:none;">
+          <div style="display:flex;gap:12px;">
+            <div
+              style="flex:1;background:var(--ivory);border:1px solid var(--fog);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;">
+              <div
+                style="width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid var(--fog);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-regular fa-clock" style="color:var(--orange);font-size:13px;"></i>
+              </div>
+              <div>
+                <p
+                  style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ash);">
+                  Est. Time</p>
+                <p style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px;">25–35 min</p>
+              </div>
+            </div>
+            <div
+              style="flex:1;background:var(--ivory);border:1px solid var(--fog);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;">
+              <div
+                style="width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid var(--fog);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-chair" style="color:var(--green);font-size:13px;"></i>
+              </div>
+              <div>
+                <p
+                  style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ash);">
+                  Table</p>
+                <p style="font-size:13px;font-weight:700;color:var(--ink);margin-top:2px;">No. 7 · 4 Seats</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end cart-body -->
+
+      <!-- Footer -->
+      <div class="cart-footer">
+        <div id="cartTotalsBlock"></div>
+
+        <!-- Payment row (hidden until items) -->
+        <div id="cartPayment" style="display:none;align-items:center;gap:10px;margin-top:12px;
+           padding:12px 14px;border-radius:10px;border:1px solid var(--fog);background:var(--ivory);">
+          <i class="fa-regular fa-credit-card" style="color:var(--ash);font-size:13px;"></i>
+          <span style="font-size:12px;flex:1;color:var(--stone);">Visa •••• 4242</span>
+          <button style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+                       color:var(--green);background:none;border:none;cursor:pointer;">Change</button>
+        </div>
+
+        <button id="cartConfirmBtn" class="cart-confirm-btn" disabled>
+          <i class="fa-solid fa-lock" style="font-size:10px;"></i> Confirm & Place Order
+        </button>
+        <button onclick="toggleCart()" class="cart-continue-btn">Continue Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOAST ══ -->
+  <div id="savoriaToast">
+    <div class="toast-check"><i class="fa-solid fa-check" style="font-size:9px;"></i></div>
+    <span id="toastMsg">Item added</span>
+  </div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <div id="navInner">
+      <!-- Logo -->
+      <a href="#" style="display:flex;flex-direction:column;line-height:1;text-decoration:none;">
+        <span style="
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:-0.02em;
+  color:#1f3d2b;
+  display:inline-block;
+">
+          Green
+          <em style="
+    font-weight:400;
+    font-style:italic;
+    color:#f39c12;
+    margin-left:4px;
+  ">
+            Harvest
+          </em>
+        </span>
+
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul style="display:none;align-items:center;gap:36px;list-style:none;" id="desktopNav">
+        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link">Menu</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="reserve.html" class="nav-link">Reserve</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div style="display:flex;align-items:center;gap:10px;">
+        <!-- Cart button -->
+        <button onclick="toggleCart()" style="position:relative;width:40px;height:40px;border-radius:50%;border:none;
+                     background:var(--green-faint);cursor:pointer;color:var(--green);
+                     display:flex;align-items:center;justify-content:center;transition:background .2s;">
+          <i class="fa-solid fa-cart-shopping" style="font-size:16px;"></i>
+          <span id="cartBadge"
+            style="position:absolute;top:-2px;right:-2px;width:18px;height:18px;
+                     background:var(--orange);color:#fff;font-size:9px;font-weight:700;
+                     border-radius:50%;display:none;align-items:center;justify-content:center;border:2px solid #fff;">0</span>
+        </button>
+        <!-- Login (desktop) -->
+        <a href="/login.html" id="loginLink" style="display:none;align-items:center;gap:6px;font-size:11px;font-weight:600;
+                letter-spacing:.12em;text-transform:uppercase;color:var(--stone);text-decoration:none;
+                padding-left:12px;border-left:1px solid var(--fog);">
+          <i class="fa-regular fa-circle-user"></i> Login
+        </a>
+        <!-- Book (desktop) -->
+        <a href="/reserve.html" id="bookBtn" style="display:none;" class="btn-orange">
+          <i class="fa-regular fa-calendar-check" style="font-size:10px;"></i> Book a Table
+        </a>
+        <!-- Hamburger (mobile) -->
+        <button onclick="toggleMenu()" id="hamburger" style="width:36px;height:36px;display:flex;flex-direction:column;
+                     align-items:center;justify-content:center;gap:5px;
+                     background:transparent;border:none;cursor:pointer;">
+          <span style="width:18px;height:1.5px;background:var(--ink);border-radius:2px;display:block;"></span>
+          <span style="width:18px;height:1.5px;background:var(--ink);border-radius:2px;display:block;"></span>
+          <span
+            style="width:12px;height:1.5px;background:var(--ink);border-radius:2px;display:block;align-self:flex-start;"></span>
+        </button>
+      </div>
+    </div>
+    <div style="height:1px;background:var(--fog);opacity:.7;"></div>
+  </nav>
+
+  <!-- ══════════════════════════════
+     DESKTOP HERO
+══════════════════════════════ -->
+  <main>
+    <section class="hero-section" id="heroSection" style="display:none;">
+      <div class="hero-rule"></div>
+      <div style="position:relative;z-index:10;width:100%;max-width:1400px;margin:0 auto;padding:48px 56px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+
+          <!-- LEFT -->
+          <div class="anim-1">
+            <div class="eyebrow" style="margin-bottom:28px;">Est. 2010 · New York · 3 Michelin Stars</div>
+            <h1 style="font-family:'Playfair Display',serif;font-weight:900;line-height:1.03;
+                   font-size:clamp(46px,5.5vw,72px);color:var(--ink);letter-spacing:-.01em;margin-bottom:24px;">
+              Taste the<br />
+              <span style="position:relative;display:inline-block;">
+                <em style="font-style:italic;color:var(--orange);">Finest</em>
+                <svg style="position:absolute;bottom:-6px;left:0;width:100%;height:10px;overflow:visible;"
+                  viewBox="0 0 200 12" preserveAspectRatio="none">
+                  <path d="M0,9 Q50,2 100,9 Q150,16 200,9" stroke="rgba(249,115,22,.5)" stroke-width="2.5" fill="none"
+                    stroke-linecap="round" />
+                </svg>
+              </span><br />
+              Craft of Nature
+            </h1>
+            <p style="font-family:'Cormorant',serif;font-style:italic;font-size:20px;line-height:1.7;
+                  color:var(--stone);max-width:400px;margin-bottom:36px;">
+              Where seasonal ingredients meet artistry — Chef Marco transforms each plate into an unforgettable moment.
+            </p>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px;">
+              <a href="menu.html" class="btn-primary">
+                <i class="fa-solid fa-utensils" style="font-size:10px;"></i> Explore Menu
+              </a>
+              <a href="/reserve.html" class="btn-outline">
+                <i class="fa-regular fa-calendar-check" style="font-size:10px;"></i> Reserve Table
+              </a>
+            </div>
+            <!-- Stats -->
+            <div style="display:flex;gap:32px;padding-top:28px;border-top:1px solid var(--fog);">
+              <div>
+                <p class="stat-num">15+</p>
+                <p
+                  style="font-size:9px;text-transform:uppercase;letter-spacing:.22em;font-weight:600;margin-top:5px;color:var(--ash);">
+                  Years</p>
+              </div>
+              <div style="width:1px;background:var(--fog);"></div>
+              <div>
+                <p class="stat-num">80+</p>
+                <p
+                  style="font-size:9px;text-transform:uppercase;letter-spacing:.22em;font-weight:600;margin-top:5px;color:var(--ash);">
+                  Dishes</p>
+              </div>
+              <div style="width:1px;background:var(--fog);"></div>
+              <div>
+                <p class="stat-num">★ 4.9</p>
+                <p
+                  style="font-size:9px;text-transform:uppercase;letter-spacing:.22em;font-weight:600;margin-top:5px;color:var(--ash);">
+                  Rating</p>
+              </div>
+              <div style="width:1px;background:var(--fog);"></div>
+              <div>
+                <p class="stat-num" style="color:var(--green);">3</p>
+                <p
+                  style="font-size:9px;text-transform:uppercase;letter-spacing:.22em;font-weight:600;margin-top:5px;color:var(--ash);">
+                  Michelin ✦</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: image collage -->
+          <div class="anim-2" style="position:relative;min-height:540px;">
+            <div class="img-frame-main" style="position:absolute;top:0;right:0;width:60%;aspect-ratio:3/4;">
+              <img src="./assests/f2.png" alt="Signature Dish"
+                style="width:100%;height:100%;object-fit:cover;display:block;" />
+              <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:10;">
+                <span class="tag tag-dark" style="margin-bottom:8px;display:block;width:fit-content;">Chef's
+                  Signature</span>
+                <p
+                  style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;line-height:1.2;">
+                  Bistecca<br />Fiorentina</p>
+              </div>
+            </div>
+            <div class="img-frame-secondary" style="position:absolute;top:30%;left:0;width:42%;aspect-ratio:1/1;">
+              <img src="./assests/f6.png" alt="Dish" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            </div>
+            <!-- Float card top -->
+            <div class="float-card" style="position:absolute;top:5%;left:26%;min-width:150px;padding:14px 16px;
+             display:flex;align-items:center;gap:12px;animation:floatY 6s ease-in-out infinite;">
+              <div style="width:36px;height:36px;border-radius:50%;background:rgba(249,115,22,.12);
+                      display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-star" style="color:var(--orange);font-size:14px;"></i>
+              </div>
+              <div>
+                <p style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--ink);">4.9 /
+                  5.0</p>
+                <p
+                  style="font-size:9px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;color:var(--ash);">
+                  Guest Rating</p>
+              </div>
+            </div>
+            <!-- Float card bottom -->
+            <div class="float-card" style="position:absolute;bottom:4%;right:1%;min-width:170px;padding:14px 16px;
+             display:flex;align-items:center;gap:12px;animation:floatY 8s ease-in-out infinite;animation-delay:1.8s;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green-faint);
+                      display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌿</div>
+              <div>
+                <p style="font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:var(--ink);">100%
+                  Organic</p>
+                <p
+                  style="font-size:9px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;color:var(--ash);">
+                  Farm to Table</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- ══ MOBILE HERO ══ -->
+    <div id="mobileHero" style="padding-top:72px;">
+      <div style="padding:28px 20px 20px;background:var(--ivory);">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;"
+          class="anim-1">
+          <div>
+            <p
+              style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;font-weight:600;color:var(--orange);">
+              Good Evening 👋</p>
+            <h1
+              style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;margin-top:4px;color:var(--ink);">
+              What would you<br /><em style="font-style:italic;color:var(--green);">like to eat?</em>
+            </h1>
+          </div>
+          <button style="width:40px;height:40px;border-radius:50%;border:1px solid var(--fog);
+                     background:#fff;color:var(--stone);cursor:pointer;font-size:14px;">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+        <div class="mobile-search anim-2">
+          <i class="fa-solid fa-magnifying-glass" style="color:var(--ash);font-size:14px;"></i>
+          <input type="text" placeholder="Search dishes, cuisines…"
+            style="flex:1;background:transparent;border:none;outline:none;font-size:14px;color:var(--ink);font-family:'DM Sans',sans-serif;" />
+          <div
+            style="width:32px;height:32px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="fa-solid fa-sliders" style="color:#fff;font-size:11px;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Banner -->
+      <div style="padding:0 20px;margin-top:18px;" class="anim-3">
+        <div class="promo-bg"
+          style="padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+          <div style="position:relative;z-index:10;">
+            <span class="tag tag-dark" style="margin-bottom:8px;display:block;width:fit-content;">Limited Offer</span>
+            <p style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;line-height:1.2;">
+              30% Off<br />Weekend Brunch</p>
+            <p
+              style="color:rgba(255,255,255,.4);font-size:11px;font-family:'Cormorant',serif;font-style:italic;margin-top:4px;">
+              Valid Sat & Sun · 11am–3pm</p>
+            <button class="btn-orange" style="margin-top:14px;padding:10px 18px;border-radius:999px;">Claim
+              Offer</button>
+          </div>
+          <div style="font-size:60px;position:relative;z-index:10;flex-shrink:0;line-height:1;">🍽️</div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div style="padding:0 20px;margin-top:28px;" class="anim-4">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <p class="mobile-section-title">Categories</p>
+          <a href="menu.html"
+            style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);text-decoration:none;">See
+            All</a>
+        </div>
+        <div id="catScroll" class="scroll-hide" style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;">
+          <div class="cat-pill active">
+            <div class="icon-wrap"><img src="./assests/thai.png" alt="Thai"
+                style="width:100%;height:100%;object-fit:cover;" /></div><span>Thai</span>
+          </div>
+          <div class="cat-pill">
+            <div class="icon-wrap"><img src="./assests/thai.png" alt="Italian"
+                style="width:100%;height:100%;object-fit:cover;" /></div><span>Italian</span>
+          </div>
+          <div class="cat-pill">
+            <div class="icon-wrap"><img src="./assests/thai.png" alt="French"
+                style="width:100%;height:100%;object-fit:cover;" /></div><span>French</span>
+          </div>
+          <div class="cat-pill">
+            <div class="icon-wrap"><img src="./assests/thai.png" alt="Japanese"
+                style="width:100%;height:100%;object-fit:cover;" /></div><span>Japanese</span>
+          </div>
+          <div class="cat-pill">
+            <div class="icon-wrap"><img src="./assests/thai.png" alt="Dessert"
+                style="width:100%;height:100%;object-fit:cover;" /></div><span>Desserts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chef's Special -->
+      <div style="padding:0 20px;margin-top:28px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <p class="mobile-section-title">Chef's Special</p>
+          <div class="rating-badge"><i class="fa-solid fa-star" style="font-size:9px;"></i> 4.9</div>
+        </div>
+        <div style="border-radius:14px;overflow:hidden;position:relative;">
+          <img src="./assests/thai.png" alt="Featured"
+            style="width:100%;height:200px;object-fit:cover;display:block;" />
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,18,.8) 0%,rgba(15,26,18,.1) 60%,transparent 100%);">
+          </div>
+          <div
+            style="position:absolute;bottom:0;left:0;right:0;padding:16px;display:flex;align-items:flex-end;justify-content:space-between;">
+            <div>
+              <span class="tag tag-orange" style="margin-bottom:8px;display:block;width:fit-content;">Signature</span>
+              <p
+                style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;line-height:1.2;">
+                Bistecca<br />Fiorentina</p>
+              <p
+                style="color:rgba(255,255,255,.5);font-size:11px;font-family:'Cormorant',serif;font-style:italic;margin-top:3px;">
+                Dry-aged T-bone · rosemary butter</p>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+              <p style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;">$48</p>
+              <button onclick="addToCart('Bistecca Fiorentina', 48)" class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Dishes -->
+      <div style="margin-top:28px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 20px;">
+          <p class="mobile-section-title">Most Popular</p>
+          <a href="menu.html"
+            style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);text-decoration:none;">See
+            All</a>
+        </div>
+        <div id="dishScroll" class="scroll-hide" style="display:flex;gap:12px;overflow-x:auto;padding:0 20px 8px;">
+          <div class="app-dish-card" style="width:155px;">
+            <div style="position:relative;overflow:hidden;height:130px;">
+              <img src="./assests/thai.png" alt="Dish" class="dish-img"
+                style="width:100%;height:100%;object-fit:cover;" />
+              <div style="position:absolute;top:8px;left:8px;"><span class="tag tag-orange">Popular</span></div>
+            </div>
+            <div style="padding:12px;">
+              <p
+                style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);">
+                Tagliatelle al Ragù</p>
+              <p
+                style="font-family:'Cormorant',serif;font-style:italic;font-size:11px;color:var(--ash);margin-top:2px;">
+                House-made pasta</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+                <p style="font-weight:700;font-size:14px;color:var(--ink);">$28</p>
+                <button class="add-btn" onclick="addToCart('Tagliatelle al Ragù', 28)">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="app-dish-card" style="width:155px;">
+            <div style="position:relative;overflow:hidden;height:130px;">
+              <img src="./assests/thai.png" alt="Dish" class="dish-img"
+                style="width:100%;height:100%;object-fit:cover;" />
+              <div style="position:absolute;top:8px;left:8px;"><span class="tag tag-green">New</span></div>
+            </div>
+            <div style="padding:12px;">
+              <p
+                style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);">
+                Panna Cotta</p>
+              <p
+                style="font-family:'Cormorant',serif;font-style:italic;font-size:11px;color:var(--ash);margin-top:2px;">
+                Vanilla · berry coulis</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+                <p style="font-weight:700;font-size:14px;color:var(--ink);">$14</p>
+                <button class="add-btn" onclick="addToCart('Panna Cotta', 14)">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="app-dish-card" style="width:155px;">
+            <div style="position:relative;overflow:hidden;height:130px;">
+              <img src="./assests/thai.png" alt="Dish" class="dish-img"
+                style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div style="padding:12px;">
+              <p
+                style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);">
+                Tom Yum Soup</p>
+              <p
+                style="font-family:'Cormorant',serif;font-style:italic;font-size:11px;color:var(--ash);margin-top:2px;">
+                Spicy lemongrass</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+                <p style="font-weight:700;font-size:14px;color:var(--ink);">$18</p>
+                <button class="add-btn" onclick="addToCart('Tom Yum Soup', 18)">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="app-dish-card" style="width:155px;">
+            <div style="position:relative;overflow:hidden;height:130px;">
+              <img src="./assests/thai.png" alt="Dish" class="dish-img"
+                style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+            <div style="padding:12px;">
+              <p
+                style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);">
+                Tuna Tartare</p>
+              <p
+                style="font-family:'Cormorant',serif;font-style:italic;font-size:11px;color:var(--ash);margin-top:2px;">
+                Sesame · avocado</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+                <p style="font-weight:700;font-size:14px;color:var(--ink);">$32</p>
+                <button class="add-btn" onclick="addToCart('Tuna Tartare', 32)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reserve CTA -->
+      <div style="padding:0 20px;margin-top:28px;margin-bottom:96px;">
+        <div
+          style="border-radius:14px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--fog);background:var(--ivory);">
+          <div>
+            <p style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--ink);">Reserve
+              Your<br />Table Tonight</p>
+            <p style="font-family:'Cormorant',serif;font-style:italic;font-size:13px;color:var(--ash);margin-top:4px;">
+              Mon–Sun · 12pm–11pm</p>
+          </div>
+          <a href="/reserve.html" class="btn-primary" style="padding:14px 20px;flex-shrink:0;">
+            <i class="fa-regular fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DESKTOP CATEGORIES ══ -->
+    <section id="menuSection" style="display:none;max-width:1400px;margin:0 auto;padding:80px 56px;">
+      <div
+        style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--fog);">
+        <div>
+          <div class="eyebrow" style="margin-bottom:14px;">Our Specialties</div>
+          <h2
+            style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,4vw,52px);color:var(--ink);">
+            Most Popular</h2>
+        </div>
+        <a href="menu.html" class="btn-outline" style="display:flex;align-items:center;gap:8px;">See All Menu <i
+            class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+        <a href="category.html" class="cat-card" style="aspect-ratio:3/4;display:block;text-decoration:none;">
+          <img src="./assests/thai.png" style="width:100%;height:100%;object-fit:cover;" alt="Thai" />
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,18,.7) 0%,transparent 60%);">
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;">
+            <div class="cat-label" style="margin-bottom:6px;display:block;width:fit-content;">Explore</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;">Thai</h3>
+            <p style="color:rgba(255,255,255,.5);font-size:11px;font-family:'Cormorant',serif;font-style:italic;">
+              Flavors of the East</p>
+          </div>
+        </a>
+        <a href="category.html" class="cat-card" style="aspect-ratio:3/4;display:block;text-decoration:none;">
+          <img src="./assests/thai.png" style="width:100%;height:100%;object-fit:cover;" alt="Italian" />
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,18,.7) 0%,transparent 60%);">
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;">
+            <div class="cat-label" style="margin-bottom:6px;display:block;width:fit-content;">Explore</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;">Italian</h3>
+            <p style="color:rgba(255,255,255,.5);font-size:11px;font-family:'Cormorant',serif;font-style:italic;">Pasta
+              & fine wine</p>
+          </div>
+        </a>
+        <a href="category.html" class="cat-card" style="aspect-ratio:3/4;display:block;text-decoration:none;">
+          <img src="./assests/thai.png" style="width:100%;height:100%;object-fit:cover;" alt="French" />
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,18,.7) 0%,transparent 60%);">
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;">
+            <div class="cat-label" style="margin-bottom:6px;display:block;width:fit-content;">Explore</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;">French</h3>
+            <p style="color:rgba(255,255,255,.5);font-size:11px;font-family:'Cormorant',serif;font-style:italic;">
+              Gourmet pastry</p>
+          </div>
+        </a>
+        <a href="category.html" class="cat-card" style="aspect-ratio:3/4;display:block;text-decoration:none;">
+          <img src="./assests/thai.png" style="width:100%;height:100%;object-fit:cover;" alt="Japanese" />
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,18,.7) 0%,transparent 60%);">
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;">
+            <div class="cat-label" style="margin-bottom:6px;display:block;width:fit-content;">Explore</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;">Japanese</h3>
+            <p style="color:rgba(255,255,255,.5);font-size:11px;font-family:'Cormorant',serif;font-style:italic;">
+              Masterful sushi</p>
+          </div>
+        </a>
+        <a href="category.html" class="cat-card" style="aspect-ratio:3/4;display:block;text-decoration:none;">
+          <img src="./assests/thai.png" style="width:100%;height:100%;object-fit:cover;" alt="Dessert" />
+          <div
+            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,18,.7) 0%,transparent 60%);">
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;">
+            <div class="cat-label" style="margin-bottom:6px;display:block;width:fit-content;">Explore</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;">Dessert</h3>
+            <p style="color:rgba(255,255,255,.5);font-size:11px;font-family:'Cormorant',serif;font-style:italic;">Sweet
+              endings</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══ DESKTOP POPULAR DISHES ══ -->
+    <section id="dishesSection" style="display:none;max-width:1400px;margin:0 auto;padding:40px 56px 80px;">
+      <div
+        style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--fog);">
+        <div>
+          <div class="eyebrow" style="margin-bottom:14px;">Most Ordered</div>
+          <h2
+            style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,4vw,52px);color:var(--ink);">
+            Popular Right Now</h2>
+        </div>
+        <a href="menu.html" class="btn-outline" style="display:flex;align-items:center;gap:8px;">Full Menu <i
+            class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <!-- Card 1 -->
+        <div class="dish-card">
+          <div style="position:relative;overflow:hidden;height:220px;">
+            <img src="./assests/thai.png" alt="Dish" class="dish-img"
+              style="width:100%;height:100%;object-fit:cover;" />
+            <div style="position:absolute;top:12px;left:12px;"><span class="tag tag-orange">Popular</span></div>
+          </div>
+          <div style="padding:24px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div>
+                <h3 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);">
+                  Tagliatelle al Ragù</h3>
+                <p
+                  style="font-family:'Cormorant',serif;font-style:italic;font-size:13px;color:var(--stone);margin-top:4px;">
+                  House-made pasta · slow-cooked beef</p>
+              </div>
+              <div class="rating-badge" style="flex-shrink:0;"><i class="fa-solid fa-star" style="font-size:9px;"></i>
+                4.8</div>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid var(--fog);">
+              <p style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);">$28</p>
+              <button onclick="addToCart('Tagliatelle al Ragù', 28)" class="btn-primary"
+                style="font-size:10px;padding:11px 20px;">
+                <i class="fa-solid fa-plus" style="font-size:9px;"></i> Add to Order
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="dish-card">
+          <div style="position:relative;overflow:hidden;height:220px;">
+            <img src="./assests/thai.png" alt="Dish" class="dish-img"
+              style="width:100%;height:100%;object-fit:cover;" />
+            <div style="position:absolute;top:12px;left:12px;"><span class="tag tag-light">Chef's Pick</span></div>
+          </div>
+          <div style="padding:24px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div>
+                <h3 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);">
+                  Bistecca Fiorentina</h3>
+                <p
+                  style="font-family:'Cormorant',serif;font-style:italic;font-size:13px;color:var(--stone);margin-top:4px;">
+                  Dry-aged T-bone · rosemary butter</p>
+              </div>
+              <div class="rating-badge" style="flex-shrink:0;"><i class="fa-solid fa-star" style="font-size:9px;"></i>
+                4.9</div>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid var(--fog);">
+              <p style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);">$48</p>
+              <button onclick="addToCart('Bistecca Fiorentina', 48)" class="btn-primary"
+                style="font-size:10px;padding:11px 20px;">
+                <i class="fa-solid fa-plus" style="font-size:9px;"></i> Add to Order
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="dish-card">
+          <div style="position:relative;overflow:hidden;height:220px;">
+            <img src="./assests/thai.png" alt="Dish" class="dish-img"
+              style="width:100%;height:100%;object-fit:cover;" />
+            <div style="position:absolute;top:12px;left:12px;"><span class="tag tag-green">New</span></div>
+          </div>
+          <div style="padding:24px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div>
+                <h3 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);">Panna
+                  Cotta</h3>
+                <p
+                  style="font-family:'Cormorant',serif;font-style:italic;font-size:13px;color:var(--stone);margin-top:4px;">
+                  Vanilla bean · wild berry coulis</p>
+              </div>
+              <div class="rating-badge" style="flex-shrink:0;"><i class="fa-solid fa-star" style="font-size:9px;"></i>
+                4.7</div>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid var(--fog);">
+              <p style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);">$14</p>
+              <button onclick="addToCart('Panna Cotta', 14)" class="btn-primary"
+                style="font-size:10px;padding:11px 20px;">
+                <i class="fa-solid fa-plus" style="font-size:9px;"></i> Add to Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROMO BANNER ══ -->
+    <section id="promoSection" style="display:none;max-width:1400px;margin:0 auto;padding:0 56px 60px;">
+      <div class="promo-bg"
+        style="padding:60px 64px;display:flex;align-items:center;justify-content:space-between;gap:32px;">
+        <div style="position:relative;z-index:10;">
+          <span class="tag tag-dark" style="margin-bottom:20px;display:block;width:fit-content;">Limited Time
+            Offer</span>
+          <h2
+            style="font-family:'Playfair Display',serif;font-weight:900;color:#fff;line-height:1.1;margin-bottom:12px;font-size:clamp(32px,3.5vw,52px);">
+            30% Off Weekend<br />Brunch Menu
+          </h2>
+          <p
+            style="font-family:'Cormorant',serif;font-style:italic;color:rgba(255,255,255,.4);font-size:20px;letter-spacing:.03em;">
+            Valid every Saturday & Sunday · 11am–3pm</p>
+          <button class="btn-orange" style="margin-top:32px;">
+            <i class="fa-regular fa-calendar-check"></i> Claim Offer
+          </button>
+        </div>
+        <div style="font-size:110px;position:relative;z-index:10;flex-shrink:0;line-height:1;user-select:none;">🍽️
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section id="testimonialsSection" style="display:none;max-width:1400px;margin:0 auto;padding:60px 56px;">
+      <div style="text-align:center;margin-bottom:56px;">
+        <div class="eyebrow" style="justify-content:center;margin-bottom:16px;">What Guests Say</div>
+        <h2
+          style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,4vw,52px);color:var(--ink);">
+          Voices of Savoria</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div class="testimonial-card">
+          <div style="display:flex;gap:3px;margin-bottom:18px;">
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+          </div>
+          <p
+            style="font-family:'Cormorant',serif;font-style:italic;font-size:18px;line-height:1.7;color:var(--stone);margin-bottom:22px;">
+            "An extraordinary culinary journey. The Bistecca was cooked to absolute perfection — I've never tasted
+            anything like it."
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--fog);">
+            <div
+              style="width:40px;height:40px;border-radius:50%;background:var(--green-faint);border:1px solid var(--green-pale);
+                    display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--green);">
+              A</div>
+            <div>
+              <p style="font-size:13px;font-weight:600;color:var(--ink);">Alexandra M.</p>
+              <p style="font-size:11px;color:var(--ash);">Regular Guest · New York</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;gap:3px;margin-bottom:18px;">
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+          </div>
+          <p
+            style="font-family:'Cormorant',serif;font-style:italic;font-size:18px;line-height:1.7;color:var(--stone);margin-bottom:22px;">
+            "The ambiance, the service, the food — everything was impeccable. Savoria has truly set a new standard for
+            fine dining."
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--fog);">
+            <div
+              style="width:40px;height:40px;border-radius:50%;background:var(--orange-faint);border:1px solid var(--orange-pale);
+                    display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--orange);">
+              J</div>
+            <div>
+              <p style="font-size:13px;font-weight:600;color:var(--ink);">James R.</p>
+              <p style="font-size:11px;color:var(--ash);">Food Critic · The Times</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div style="display:flex;gap:3px;margin-bottom:18px;">
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+            <i class="fa-solid fa-star" style="font-size:11px;color:var(--orange);"></i>
+          </div>
+          <p
+            style="font-family:'Cormorant',serif;font-style:italic;font-size:18px;line-height:1.7;color:var(--stone);margin-bottom:22px;">
+            "Chef Marco's Panna Cotta is a poem on a plate. We celebrate every anniversary here — it never disappoints."
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--fog);">
+            <div
+              style="width:40px;height:40px;border-radius:50%;background:var(--green-faint);border:1px solid var(--green-pale);
+                    display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--green);">
+              S</div>
+            <div>
+              <p style="font-size:13px;font-weight:600;color:var(--ink);">Sofia & Daniel</p>
+              <p style="font-size:11px;color:var(--ash);">Annual Guests · Brooklyn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ RESERVATION CTA ══ -->
+    <section id="reserveSection" style="display:none;max-width:1400px;margin:0 auto;padding:20px 56px 60px;">
+      <div
+        style="border-radius:14px;padding:56px 60px;display:flex;align-items:center;justify-content:space-between;gap:40px;border:1px solid var(--fog);background:var(--ivory);">
+        <div>
+          <div class="eyebrow" style="margin-bottom:18px;">Book Your Experience</div>
+          <h2
+            style="font-family:'Playfair Display',serif;font-weight:900;margin-bottom:10px;font-size:clamp(28px,3.5vw,44px);color:var(--ink);">
+            Reserve Your Table<br />for Tonight
+          </h2>
+          <p style="font-family:'Cormorant',serif;font-style:italic;font-size:17px;color:var(--stone);">
+            Open Monday to Sunday · 12:00pm – 11:00pm<br />+1 (555) 920-4200
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex-shrink:0;">
+          <a href="/reserve.html" class="btn-primary" style="justify-content:center;padding:16px 40px;">
+            <i class="fa-regular fa-calendar-check"></i> Book Online
+          </a>
+          <a href="tel:+15559204200" class="btn-outline" style="justify-content:center;padding:16px 40px;">
+            <i class="fa-solid fa-phone" style="font-size:10px;"></i> Call Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer id="footerSection" class="footer-bg" style="display:none;">
+      <div style="max-width:1400px;margin:0 auto;padding:64px 56px;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-bottom:48px;">
+          <div>
+            <span
+              style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#fff;letter-spacing:-.01em;">
+              Sav<em style="font-weight:300;font-style:italic;color:var(--orange)">o</em>ria
+            </span>
+            <p
+              style="font-family:'Cormorant',serif;font-style:italic;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(249,115,22,.45);margin-top:3px;margin-bottom:18px;">
+              Fine Dining</p>
+            <p style="font-size:13px;line-height:1.7;color:rgba(255,255,255,.3);">Where every dish tells a story of
+              passion, craft, and the finest ingredients.</p>
+            <div style="display:flex;gap:10px;margin-top:22px;">
+              <a href="#" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.1);
+                             display:flex;align-items:center;justify-content:center;font-size:12px;
+                             color:rgba(255,255,255,.3);text-decoration:none;transition:border-color .2s;">
+                <i class="fa-brands fa-instagram"></i></a>
+              <a href="#" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.1);
+                             display:flex;align-items:center;justify-content:center;font-size:12px;
+                             color:rgba(255,255,255,.3);text-decoration:none;">
+                <i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.1);
+                             display:flex;align-items:center;justify-content:center;font-size:12px;
+                             color:rgba(255,255,255,.3);text-decoration:none;">
+                <i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <div>
+            <p
+              style="font-size:9px;text-transform:uppercase;letter-spacing:.28em;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:20px;">
+              Navigation</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+              <li><a href="#" style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:none;">Home</a></li>
+              <li><a href="menu.html" style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:none;">Menu</a>
+              </li>
+              <li><a href="about.html" style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:none;">About</a>
+              </li>
+              <li><a href="reserve.html"
+                  style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:none;">Reserve</a></li>
+            </ul>
+          </div>
+          <div>
+            <p
+              style="font-size:9px;text-transform:uppercase;letter-spacing:.28em;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:20px;">
+              Hours</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:13px;color:rgba(255,255,255,.3);">Mon–Fri · 12pm–10pm</li>
+              <li style="font-size:13px;color:rgba(255,255,255,.3);">Sat–Sun · 11am–11pm</li>
+              <li style="font-size:13px;color:rgba(255,255,255,.3);margin-top:8px;">Happy Hour · 4–6pm</li>
+            </ul>
+          </div>
+          <div>
+            <p
+              style="font-size:9px;text-transform:uppercase;letter-spacing:.28em;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:20px;">
+              Contact</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+              <li style="font-size:13px;color:rgba(255,255,255,.3);">📍 42 West 58th St, New York</li>
+              <li style="font-size:13px;color:rgba(255,255,255,.3);">📞 +1 (555) 920-4200</li>
+              <li style="font-size:13px;color:rgba(255,255,255,.3);">✉️ hello@savoria.com</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          style="height:1px;background:linear-gradient(90deg,transparent,rgba(30,122,60,.3),transparent);opacity:.5;margin-bottom:24px;">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <p style="font-size:11px;color:rgba(255,255,255,.2);">© 2025 Savoria Fine Dining. All rights reserved.</p>
+          <p style="font-family:'Cormorant',serif;font-style:italic;font-size:13px;color:rgba(249,115,22,.35);">Where
+            every dish tells a story</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ══ MOBILE BOTTOM NAV ══ -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav">
+    <div class="nav-item active" onclick="setActive(this)">
+      <i class="fa-solid fa-house"></i><span>Home</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='menu.html'">
+      <i class="fa-solid fa-utensils"></i><span>Menu</span>
+    </div>
+    <div onclick="toggleCart()">
+      <div class="cart-fab">
+        <i class="fa-solid fa-bag-shopping" style="font-size:18px;"></i>
+        <div class="badge" id="mobileBadge" style="display:none;">0</div>
+      </div>
+    </div>
+    <div class="nav-item" onclick="setActive(this)">
+      <i class="fa-regular fa-calendar-check"></i><span>Reserve</span>
+    </div>
+    <div class="nav-item" onclick="setActive(this)">
+      <i class="fa-regular fa-circle-user"></i><span>Profile</span>
+    </div>
+  </nav>
+
+  <script src="static/js/home.js"></script>
+</body>
+
+</html>

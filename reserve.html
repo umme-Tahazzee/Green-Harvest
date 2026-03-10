@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Savoria — Reserve a Table</title>
+  <link rel="stylesheet" href="static/css/reserve.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            greenPrimary:"#c0392b", greenDeep:"#96281b", greenPale:"#fdf0ee",
+            cream:"#f5f0eb", textDark:"#1a1210", textMid:"#4a3830",
+            borderSoft:"#e8ddd8", gold:"#b8963e", goldLight:"#d4af6a",
+          },
+          fontFamily: {
+            playfair:["Playfair Display","serif"],
+            jost:["Jost","sans-serif"],
+            cormorant:["Cormorant Garamond","serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+</head>
+<body class="font-jost bg-white text-textDark overflow-x-hidden">
+
+<!-- ═══════════ OVERLAY ═══════════ -->
+<div id="overlay" class="fixed inset-0 z-[1050] bg-black/50 opacity-0 pointer-events-none backdrop-blur-[2px]" onclick="closeAll()"></div>
+
+<!-- ═══════════ MOBILE MENU ═══════════ -->
+<div id="mobileMenu" class="fixed inset-0 z-[1100] bg-[#1a1210] flex-col p-10 hidden" style="transform:translateX(100%);transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);">
+  <div class="flex justify-between items-center mb-10">
+    <div>
+      <span class="font-playfair text-2xl font-black text-white">Sav<span class="italic font-light text-greenPrimary">o</span>ria</span>
+      <p class="font-cormorant italic text-gold/70 text-xs tracking-[0.3em] uppercase mt-0.5">Fine Dining</p>
+    </div>
+    <button onclick="toggleMenu()" class="w-9 h-9 rounded-full border border-white/20 text-white/50 hover:border-gold hover:text-gold transition text-lg flex items-center justify-center">✕</button>
+  </div>
+  <div class="gold-line h-[1px] w-full mb-8"></div>
+  <ul class="flex flex-col gap-1 flex-1">
+    <li><a href="/" onclick="toggleMenu()" class="block py-4 border-b border-white/10 text-2xl font-playfair font-bold text-white">Home</a></li>
+    <li><a href="menu.html" onclick="toggleMenu()" class="block py-4 border-b border-white/10 text-2xl font-playfair font-bold text-white">Menu</a></li>
+    <li><a href="/about.html" onclick="toggleMenu()" class="block py-4 border-b border-white/10 text-2xl font-playfair font-bold text-white">About</a></li>
+    <li><a href="/reserve.html" onclick="toggleMenu()" class="block py-4 border-b border-white/10 text-2xl font-playfair font-bold text-white">Reserve</a></li>
+    <li><a href="/contact.html" onclick="toggleMenu()" class="block py-4 border-b border-white/10 text-2xl font-playfair font-bold text-white">Contact</a></li>
+  </ul>
+  <div class="mt-auto space-y-3">
+    <a href="/reserve.html" onclick="toggleMenu()" class="book-btn flex items-center justify-center gap-2 text-white py-3.5 rounded text-xs font-bold uppercase tracking-[0.2em]">
+      <i class="fa-regular fa-calendar-check"></i> Book a Table
+    </a>
+    <div class="flex gap-3 text-xs text-white/30 justify-center pt-2">
+      <span>📞 +1 (555) 920-4200</span><span>·</span><span>Mon–Sun 12–11pm</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-[1000] bg-white/96 backdrop-blur-[10px] transition-all duration-300">
+  <div class="h-[72px] flex items-center justify-between px-5 sm:px-8 lg:px-14">
+    <a href="index.html" class="flex flex-col leading-none group flex-shrink-0">
+      <span class="font-playfair text-[24px] sm:text-[26px] font-black text-textDark group-hover:text-greenPrimary
+       transition tracking-tight">
+        Sav<span class="italic font-light text-greenPrimary">o</span>ria
+      </span>
+      <span class="font-cormorant italic text-[10px] text-gold/80 tracking-[.35em] uppercase hidden sm:block" style="margin-top:-2px">Fine Dining</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-[11px] font-semibold uppercase tracking-[.15em] text-textMid">
+      <li><a href="index.html"    class="nav-link transition">Home</a></li>
+      <li><a href="menu.html" class="nav-link transition">Menu</a></li>
+      <li><a href="about.html" class="nav-link transition">About</a></li>
+      <li><a href="reserve.html"  class="nav-link active-link">Reserve</a></li>
+      <li><a href="contact.html"  class="nav-link transition">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="login.html" class="hidden md:flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-textMid hover:text-gold transition border-l border-borderSoft pl-4">
+        <i class="fa-regular fa-circle-user"></i> Login
+      </a>
+      <a href="reserve.html" class="hidden md:inline-flex book-btn items-center gap-2 text-white px-4 lg:px-5 py-2.5 rounded text-[10px] lg:text-[11px] font-semibold tracking-[.18em] uppercase transition">
+        <i class="fa-regular fa-calendar-check text-[11px]"></i> Book a Table
+      </a>
+      <button onclick="toggleMenu()" class="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] rounded-full hover:bg-greenPale transition">
+        <span class="w-[18px] h-[1.5px] bg-textDark rounded-full block"></span>
+        <span class="w-[18px] h-[1.5px] bg-textDark rounded-full block"></span>
+        <span class="w-[12px] h-[1.5px] bg-textDark rounded-full block self-start ml-[3px]"></span>
+      </button>
+    </div>
+  </div>
+  <div class="h-px bg-borderSoft/70"></div>
+</nav>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="reserve-hero pt-[72px]">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 py-10 lg:py-20">
+
+    <!-- breadcrumb -->
+    <div class="flex items-center gap-2 mb-6 lg:mb-8 anim-1">
+      <a href="index.html" class="bc-chip"><i class="fa-solid fa-house text-[9px] mr-1"></i>Home</a>
+      <i class="fa-solid fa-chevron-right text-borderSoft text-[8px]"></i>
+      <span class="bc-chip cur">Reserve</span>
+    </div>
+
+    <div class="grid lg:grid-cols-[1fr_380px] gap-10 lg:gap-20 items-end">
+      <div>
+        <div class="section-label mb-4 anim-1">Book Your Table</div>
+        <h1 class="font-playfair text-4xl sm:text-5xl lg:text-[68px] font-black text-textDark leading-[1.04] mb-4 lg:mb-5 anim-2">
+          An Evening<br/>Worth <em style="font-style:italic;color:var(--green)">Savouring</em>
+        </h1>
+        <p class="font-cormorant italic text-lg lg:text-xl leading-relaxed anim-3" style="color:rgba(74,56,48,.55)">
+          Reserve your table in a few easy steps — we'll handle the rest, from your prefergreen dining area to special occasion arrangements.
+        </p>
+
+        <!-- perks row -->
+        <div class="flex flex-wrap gap-2 sm:gap-3 mt-6 lg:mt-8 anim-4">
+          <div class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white border border-borderSoft">
+            <i class="fa-solid fa-check-circle text-sm" style="color:var(--green)"></i>
+            <span class="text-xs font-semibold text-textMid">Instant Confirmation</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white border border-borderSoft">
+            <i class="fa-solid fa-check-circle text-sm" style="color:var(--green)"></i>
+            <span class="text-xs font-semibold text-textMid">Free Cancellation</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white border border-borderSoft">
+            <i class="fa-solid fa-check-circle text-sm" style="color:var(--green)"></i>
+            <span class="text-xs font-semibold text-textMid">Special Requests Welcome</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- quick info strip (desktop only) -->
+      <div class="anim-5 hidden lg:block">
+        <div class="bg-white rounded-2xl border border-borderSoft p-6 space-y-4">
+          <p class="text-[10px] font-bold uppercase tracking-[.25em]" style="color:rgba(74,56,48,.4)">Good to Know</p>
+          <div class="space-y-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-clock text-sm" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Open Daily</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Mon–Fri 12pm–10pm · Sat–Sun 11am–11pm</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-user-group text-sm" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Groups of 10+</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Private event enquiries via contact page</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-shirt text-sm" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Dress Code</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Smart casual or formal attire requested</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-champagne-glasses text-sm" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Happy Hour</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Every day 4–6pm · 20% off all drinks</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile: Good to Know (collapsed accordion) -->
+      <div class="lg:hidden anim-5">
+        <details class="bg-white rounded-2xl border border-borderSoft overflow-hidden">
+          <summary class="px-5 py-4 flex items-center justify-between cursor-pointer list-none">
+            <span class="text-[10px] font-bold uppercase tracking-[.25em]" style="color:rgba(74,56,48,.4)">Good to Know</span>
+            <i class="fa-solid fa-chevron-down text-[11px] text-textMid/40"></i>
+          </summary>
+          <div class="px-5 pb-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-clock text-xs" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Open Daily</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Mon–Fri 12pm–10pm · Sat–Sun 11am–11pm</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-user-group text-xs" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Groups of 10+</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Private event enquiries via contact page</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center" style="background:#fdf0ee"><i class="fa-solid fa-shirt text-xs" style="color:var(--green)"></i></div>
+              <div><p class="text-sm font-semibold text-textDark">Dress Code</p><p class="text-xs" style="color:rgba(74,56,48,.5)">Smart casual or formal attire requested</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BOOKING WIZARD ═══════════ -->
+<section class="py-10 lg:py-20 px-4 sm:px-8 lg:px-14 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-[1fr_300px] xl:grid-cols-[1fr_320px] gap-8 lg:gap-14 items-start">
+
+      <!-- MAIN FORM -->
+      <div>
+
+        <!-- Step bar -->
+        <div class="step-bar mb-8 reveal" id="stepBar">
+          <div class="step-node">
+            <div class="step-circle active" id="sc1"><i class="fa-solid fa-calendar-day text-[10px]"></i></div>
+            <span class="step-label active" id="sl1">Date &amp; Time</span>
+          </div>
+          <div class="step-connector" id="con1"></div>
+          <div class="step-node">
+            <div class="step-circle" id="sc2"><i class="fa-solid fa-user-group text-[10px]"></i></div>
+            <span class="step-label" id="sl2">Guests</span>
+          </div>
+          <div class="step-connector" id="con2"></div>
+          <div class="step-node">
+            <div class="step-circle" id="sc3"><i class="fa-solid fa-chair text-[10px]"></i></div>
+            <span class="step-label" id="sl3">Dining Area</span>
+          </div>
+          <div class="step-connector" id="con3"></div>
+          <div class="step-node">
+            <div class="step-circle" id="sc4"><i class="fa-solid fa-circle-user text-[10px]"></i></div>
+            <span class="step-label" id="sl4">Your Details</span>
+          </div>
+        </div>
+
+        <!-- ─── STEP 1: Date & Time ─── -->
+        <div class="step-panel active form-card reveal" id="step1">
+          <h2 class="font-playfair text-xl sm:text-2xl font-black text-textDark mb-1">Choose Date &amp; Time</h2>
+          <p class="font-cormorant italic text-base mb-6 sm:mb-8" style="color:rgba(74,56,48,.5)">Select a date and prefergreen time slot for your reservation.</p>
+
+          <!-- calendar strip -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-4">
+              <button onclick="prevWeek()" class="w-9 h-9 rounded-full border border-borderSoft flex items-center justify-center hover:border-greenPrimary hover:bg-greenPale transition text-textMid flex-shrink-0">
+                <i class="fa-solid fa-chevron-left text-[11px]"></i>
+              </button>
+              <p id="calMonth" class="font-playfair font-bold text-textDark text-base sm:text-lg text-center px-2"></p>
+              <button onclick="nextWeek()" class="w-9 h-9 rounded-full border border-borderSoft flex items-center justify-center hover:border-greenPrimary hover:bg-greenPale transition text-textMid flex-shrink-0">
+                <i class="fa-solid fa-chevron-right text-[11px]"></i>
+              </button>
+            </div>
+            <div id="calStrip" class="flex gap-2 overflow-x-auto scroll-hide pb-1"></div>
+          </div>
+          <p class="err-msg" id="errDate">Please select a date.</p>
+
+          <!-- time slots -->
+          <div class="mb-2">
+            <label class="field-label">Select Time Slot</label>
+            <div id="timeSlots" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2"></div>
+          </div>
+          <p class="err-msg" id="errTime">Please select a time slot.</p>
+
+          <div class="flex justify-end mt-6 sm:mt-8">
+            <button onclick="goStep(2)" class="book-btn text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-[11px] font-bold tracking-[.18em] uppercase flex items-center gap-2">
+              Continue <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ─── STEP 2: Guests ─── -->
+        <div class="step-panel form-card reveal" id="step2">
+          <h2 class="font-playfair text-xl sm:text-2xl font-black text-textDark mb-1">Number of Guests</h2>
+          <p class="font-cormorant italic text-base mb-6 sm:mb-8" style="color:rgba(74,56,48,.5)">How many guests will be dining? Select any special occasion too.</p>
+
+          <div class="mb-7">
+            <label class="field-label">Party Size</label>
+            <div class="flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-cream border border-borderSoft w-fit">
+              <button class="qty-btn" id="guestMinus" onclick="changeGuests(-1)">
+                <i class="fa-solid fa-minus text-sm"></i>
+              </button>
+              <div class="text-center">
+                <span id="guestVal" class="qty-val">2</span>
+                <p class="text-[10px] font-semibold uppercase tracking-[.12em] mt-1" style="color:rgba(74,56,48,.4)">Guests</p>
+              </div>
+              <button class="qty-btn" id="guestPlus" onclick="changeGuests(1)">
+                <i class="fa-solid fa-plus text-sm"></i>
+              </button>
+            </div>
+            <p class="text-xs mt-3" style="color:rgba(74,56,48,.4)">For groups of 10 or more, please <a href="contact.html" class="underline" style="color:var(--green)">contact us directly</a>.</p>
+          </div>
+
+          <div class="mb-2">
+            <label class="field-label">Special Occasion <span style="opacity:.4">(optional)</span></label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+              <div class="occ-pill" onclick="selectOccasion(this,'none')">
+                <div class="occ-icon"><i class="fa-regular fa-circle"></i></div>
+                <span class="text-sm font-semibold text-textDark">None</span>
+              </div>
+              <div class="occ-pill" onclick="selectOccasion(this,'birthday')">
+                <div class="occ-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                <span class="text-sm font-semibold text-textDark">Birthday</span>
+              </div>
+              <div class="occ-pill" onclick="selectOccasion(this,'anniversary')">
+                <div class="occ-icon"><i class="fa-solid fa-heart"></i></div>
+                <span class="text-sm font-semibold text-textDark">Anniversary</span>
+              </div>
+              <div class="occ-pill" onclick="selectOccasion(this,'date')">
+                <div class="occ-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                <span class="text-sm font-semibold text-textDark">Date Night</span>
+              </div>
+              <div class="occ-pill" onclick="selectOccasion(this,'business')">
+                <div class="occ-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <span class="text-sm font-semibold text-textDark">Business</span>
+              </div>
+              <div class="occ-pill" onclick="selectOccasion(this,'other')">
+                <div class="occ-icon"><i class="fa-solid fa-star"></i></div>
+                <span class="text-sm font-semibold text-textDark">Other</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between mt-6 sm:mt-8">
+            <button onclick="goStep(1)" class="px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-borderSoft text-[11px] font-bold tracking-[.18em] uppercase flex items-center gap-2 hover:border-greenPrimary hover:text-greenPrimary transition text-textMid">
+              <i class="fa-solid fa-arrow-left text-[10px]"></i> Back
+            </button>
+            <button onclick="goStep(3)" class="book-btn text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-[11px] font-bold tracking-[.18em] uppercase flex items-center gap-2">
+              Continue <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ─── STEP 3: Dining Area ─── -->
+        <div class="step-panel form-card reveal" id="step3">
+          <h2 class="font-playfair text-xl sm:text-2xl font-black text-textDark mb-1">Choose Your Dining Area</h2>
+          <p class="font-cormorant italic text-base mb-6 sm:mb-8" style="color:rgba(74,56,48,.5)">We have several beautiful spaces for an unforgettable dining experience.</p>
+
+          <div class="grid sm:grid-cols-2 gap-3 sm:gap-4 mb-2">
+
+            <div class="area-card active" id="area-main" onclick="selectArea(this,'main')">
+              <div class="h-28 sm:h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#2d1a14,#1a1210)">
+                <div class="absolute inset-0 opacity-10" style="background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <div class="flex gap-1.5">
+                    <div class="w-7 h-7 rounded-lg" style="background:rgba(192,57,43,.4)"></div>
+                    <div class="w-7 h-7 rounded-lg" style="background:rgba(192,57,43,.25)"></div>
+                    <div class="w-7 h-7 rounded-lg" style="background:rgba(192,57,43,.15)"></div>
+                  </div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fa-solid fa-utensils text-white/20 text-3xl sm:text-4xl"></i>
+                </div>
+              </div>
+              <div class="p-3 sm:p-4 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-playfair font-black text-textDark text-sm sm:text-base leading-tight">Main Dining Room</p>
+                  <p class="text-xs mt-1" style="color:rgba(74,56,48,.5)">Elegant setting · Up to 60 guests</p>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="tag tag-green">Most Popular</span>
+                    <span class="tag" style="background:#f5f0eb;color:var(--mid)">All day</span>
+                  </div>
+                </div>
+                <div class="area-check mt-1 flex-shrink-0">
+                  <i class="fa-solid fa-check text-white text-[10px]"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="area-card" id="area-terrace" onclick="selectArea(this,'terrace')">
+              <div class="h-28 sm:h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#1e3a28,#0f2318)">
+                <div class="absolute inset-0 opacity-10" style="background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fa-solid fa-tree text-white/15 text-3xl sm:text-4xl"></i>
+                </div>
+              </div>
+              <div class="p-3 sm:p-4 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-playfair font-black text-textDark text-sm sm:text-base leading-tight">Garden Terrace</p>
+                  <p class="text-xs mt-1" style="color:rgba(74,56,48,.5)">Al fresco dining · Up to 24 guests</p>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="tag tag-veg">Outdoor</span>
+                    <span class="tag" style="background:#f5f0eb;color:var(--mid)">Seasonal</span>
+                  </div>
+                </div>
+                <div class="area-check mt-1 flex-shrink-0">
+                  <i class="fa-solid fa-check text-white text-[10px]"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="area-card" id="area-bar" onclick="selectArea(this,'bar')">
+              <div class="h-28 sm:h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#1a1a2e,#0f0f1e)">
+                <div class="absolute inset-0 opacity-10" style="background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fa-solid fa-martini-glass text-white/15 text-3xl sm:text-4xl"></i>
+                </div>
+              </div>
+              <div class="p-3 sm:p-4 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-playfair font-black text-textDark text-sm sm:text-base leading-tight">Bar Lounge</p>
+                  <p class="text-xs mt-1" style="color:rgba(74,56,48,.5)">Casual dining · Up to 12 guests</p>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="tag tag-gold">Cocktails</span>
+                    <span class="tag" style="background:#f5f0eb;color:var(--mid)">Walk-in friendly</span>
+                  </div>
+                </div>
+                <div class="area-check mt-1 flex-shrink-0">
+                  <i class="fa-solid fa-check text-white text-[10px]"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="area-card" id="area-private" onclick="selectArea(this,'private')">
+              <div class="h-28 sm:h-36 relative overflow-hidden" style="background:linear-gradient(135deg,#2a1a0a,#1a0f00)">
+                <div class="absolute inset-0 opacity-10" style="background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fa-solid fa-crown text-white/15 text-3xl sm:text-4xl"></i>
+                </div>
+              </div>
+              <div class="p-3 sm:p-4 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-playfair font-black text-textDark text-sm sm:text-base leading-tight">Private Dining Room</p>
+                  <p class="text-xs mt-1" style="color:rgba(74,56,48,.5)">Exclusive setting · Up to 24 guests</p>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="tag tag-gold">Premium</span>
+                    <span class="tag" style="background:#f5f0eb;color:var(--mid)">On request</span>
+                  </div>
+                </div>
+                <div class="area-check mt-1 flex-shrink-0">
+                  <i class="fa-solid fa-check text-white text-[10px]"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="flex justify-between mt-6 sm:mt-8">
+            <button onclick="goStep(2)" class="px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-borderSoft text-[11px] font-bold tracking-[.18em] uppercase flex items-center gap-2 hover:border-greenPrimary hover:text-greenPrimary transition text-textMid">
+              <i class="fa-solid fa-arrow-left text-[10px]"></i> Back
+            </button>
+            <button onclick="goStep(4)" class="book-btn text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-[11px] font-bold tracking-[.18em] uppercase flex items-center gap-2">
+              Continue <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ─── STEP 4: Your Details ─── -->
+        <div class="step-panel form-card reveal" id="step4">
+          <h2 class="font-playfair text-xl sm:text-2xl font-black text-textDark mb-1">Your Details</h2>
+          <p class="font-cormorant italic text-base mb-6 sm:mb-8" style="color:rgba(74,56,48,.5)">Almost done — just your contact information and any special requests.</p>
+
+          <form id="detailsForm" onsubmit="confirmReservation(event)" novalidate class="space-y-4">
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label">First Name *</label>
+                <input type="text" id="rfFirst" class="sv-input" placeholder="John" autocomplete="given-name"/>
+                <p class="err-msg" id="errFirst">Please enter your name.</p>
+              </div>
+              <div>
+                <label class="field-label">Last Name</label>
+                <input type="text" id="rfLast" class="sv-input" placeholder="Doe" autocomplete="family-name"/>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label">Email Address *</label>
+                <input type="email" id="rfEmail" class="sv-input" placeholder="your@email.com" autocomplete="email"/>
+                <p class="err-msg" id="errEmail">Please enter a valid email.</p>
+              </div>
+              <div>
+                <label class="field-label">Phone Number *</label>
+                <input type="tel" id="rfPhone" class="sv-input" placeholder="+1 (555) 000-0000" autocomplete="tel"/>
+                <p class="err-msg" id="errPhone">Please enter a phone number.</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Dietary Requirements <span style="opacity:.4">(optional)</span></label>
+              <div class="flex flex-wrap gap-2" id="dietaryChips">
+                <button type="button" class="topic-pill" onclick="toggleDiet(this)">Vegetarian</button>
+                <button type="button" class="topic-pill" onclick="toggleDiet(this)">Vegan</button>
+                <button type="button" class="topic-pill" onclick="toggleDiet(this)">Gluten Free</button>
+                <button type="button" class="topic-pill" onclick="toggleDiet(this)">Halal</button>
+                <button type="button" class="topic-pill" onclick="toggleDiet(this)">Kosher</button>
+                <button type="button" class="topic-pill" onclick="toggleDiet(this)">Nut Allergy</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Special Requests <span style="opacity:.4">(optional)</span></label>
+              <textarea id="rfRequests" class="sv-input" rows="3" placeholder="High chair needed, window seat prefergreen, celebrating a birthday…"></textarea>
+            </div>
+
+            <div>
+              <label class="field-label">How did you hear about us? <span style="opacity:.4">(optional)</span></label>
+              <select id="rfSource" class="sv-input">
+                <option value="">Select an option</option>
+                <option>Google</option>
+                <option>Instagram</option>
+                <option>Friend / Family recommendation</option>
+                <option>Yelp / TripAdvisor</option>
+                <option>Walk-by / Saw the restaurant</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-cream border border-borderSoft">
+              <input type="checkbox" id="rfTerms" class="mt-0.5 w-4 h-4 rounded cursor-pointer flex-shrink-0" style="accent-color:#c0392b"/>
+              <label for="rfTerms" class="text-xs leading-relaxed cursor-pointer" style="color:rgba(74,56,48,.6)">
+                I agree to the <a href="#" style="color:var(--green)">cancellation policy</a>. Reservations can be modified or cancelled up to 2 hours before the booking time at no charge.
+              </label>
+            </div>
+            <p class="err-msg" id="errTerms">Please accept the cancellation policy.</p>
+
+            <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 pt-2">
+              <button type="button" onclick="goStep(3)" class="px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-borderSoft text-[11px] font-bold tracking-[.18em] uppercase flex items-center justify-center gap-2 hover:border-greenPrimary hover:text-greenPrimary transition text-textMid">
+                <i class="fa-solid fa-arrow-left text-[10px]"></i> Back
+              </button>
+              <button type="submit" id="confirmBtn" class="book-btn text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-[11px] font-bold tracking-[.18em] uppercase flex items-center justify-center gap-2">
+                <span id="confirmLabel"><i class="fa-solid fa-lock text-[10px]"></i> Confirm Reservation</span>
+                <span id="confirmSpinner" class="hidden"><i class="fa-solid fa-spinner fa-spin"></i> Booking…</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ─── STEP 5: Confirmation ─── -->
+        <div class="step-panel form-card reveal" id="step5">
+          <div class="text-center py-4 sm:py-6 success-in">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-5 sm:mb-6 relative">
+              <svg viewBox="0 0 80 80" class="w-full h-full">
+                <circle cx="40" cy="40" r="38" fill="#fdf0ee" stroke="#fae0da" stroke-width="2"/>
+                <path class="tick-path" d="M22 40 L35 53 L58 27" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <h2 class="font-playfair text-2xl sm:text-3xl font-black text-textDark mb-2">You're All Set!</h2>
+            <p class="font-cormorant italic text-lg sm:text-xl mb-6 sm:mb-8" style="color:rgba(74,56,48,.55)">Your table has been reserved. We can't wait to welcome you.</p>
+
+            <div class="bg-cream rounded-2xl border border-borderSoft p-5 sm:p-6 text-left max-w-md mx-auto mb-6 sm:mb-8">
+              <div class="flex items-center justify-between mb-4">
+                <p class="text-[10px] font-bold uppercase tracking-[.25em]" style="color:rgba(74,56,48,.4)">Booking Summary</p>
+                <span class="tag tag-veg text-[9px]">Confirmed</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex justify-between gap-4"><span class="text-sm text-textMid/60 flex-shrink-0">Reference</span><span class="text-sm font-bold text-textDark" id="bookRef">SVR-00000</span></div>
+                <div class="flex justify-between gap-4"><span class="text-sm text-textMid/60 flex-shrink-0">Date</span><span class="text-sm font-semibold text-textDark text-right" id="bookDate">—</span></div>
+                <div class="flex justify-between gap-4"><span class="text-sm text-textMid/60 flex-shrink-0">Time</span><span class="text-sm font-semibold text-textDark" id="bookTime">—</span></div>
+                <div class="flex justify-between gap-4"><span class="text-sm text-textMid/60 flex-shrink-0">Guests</span><span class="text-sm font-semibold text-textDark" id="bookGuests">—</span></div>
+                <div class="flex justify-between gap-4"><span class="text-sm text-textMid/60 flex-shrink-0">Area</span><span class="text-sm font-semibold text-textDark" id="bookArea">—</span></div>
+                <div class="flex justify-between gap-4"><span class="text-sm text-textMid/60 flex-shrink-0">Name</span><span class="text-sm font-semibold text-textDark" id="bookName">—</span></div>
+              </div>
+            </div>
+
+            <p class="text-sm mb-5 sm:mb-6" style="color:rgba(74,56,48,.5)">
+              A confirmation has been sent to <strong id="bookEmail" class="text-textDark break-all"></strong>
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="category.html" class="book-btn text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-[11px] font-bold tracking-[.18em] uppercase inline-flex items-center gap-2 justify-center">
+                <i class="fa-solid fa-utensils text-[10px]"></i> Browse Menu
+              </a>
+              <button onclick="newBooking()" class="px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl border border-borderSoft text-[11px] font-bold tracking-[.18em] uppercase hover:border-greenPrimary hover:text-greenPrimary transition text-textMid flex items-center gap-2 justify-center">
+                <i class="fa-solid fa-plus text-[10px]"></i> New Booking
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── SUMMARY SIDEBAR ── -->
+      <div id="summaryCol">
+
+        <!-- Mobile: inline summary strip (shows above form on mobile) -->
+        <div class="lg:hidden mb-5 bg-cream rounded-2xl border border-borderSoft p-4 flex items-center gap-3 flex-wrap" id="mobileSummaryStrip">
+          <div class="flex items-center gap-2 text-xs">
+            <i class="fa-regular fa-calendar text-greenPrimary text-[11px]"></i>
+            <span class="font-semibold text-textDark" id="mobSumDate">No date</span>
+          </div>
+          <span class="text-borderSoft">·</span>
+          <div class="flex items-center gap-2 text-xs">
+            <i class="fa-regular fa-clock text-greenPrimary text-[11px]"></i>
+            <span class="font-semibold text-textDark" id="mobSumTime">No time</span>
+          </div>
+          <span class="text-borderSoft">·</span>
+          <div class="flex items-center gap-2 text-xs">
+            <i class="fa-solid fa-user-group text-greenPrimary text-[11px]"></i>
+            <span class="font-semibold text-textDark" id="mobSumGuests">2 Guests</span>
+          </div>
+        </div>
+
+        <div class="summary-card reveal hidden lg:block">
+          <p class="text-[10px] font-bold uppercase tracking-[.25em] mb-5" style="color:rgba(74,56,48,.4)">Your Reservation</p>
+          <div class="space-y-1">
+            <div class="sum-row">
+              <div class="flex items-center gap-2 text-sm text-textMid/50"><i class="fa-regular fa-calendar w-4 text-center text-xs" style="color:var(--green)"></i>Date</div>
+              <span class="text-sm font-semibold text-textDark" id="sumDate">Not selected</span>
+            </div>
+            <div class="sum-row">
+              <div class="flex items-center gap-2 text-sm text-textMid/50"><i class="fa-regular fa-clock w-4 text-center text-xs" style="color:var(--green)"></i>Time</div>
+              <span class="text-sm font-semibold text-textDark" id="sumTime">Not selected</span>
+            </div>
+            <div class="sum-row">
+              <div class="flex items-center gap-2 text-sm text-textMid/50"><i class="fa-solid fa-user-group w-4 text-center text-xs" style="color:var(--green)"></i>Guests</div>
+              <span class="text-sm font-semibold text-textDark" id="sumGuests">2</span>
+            </div>
+            <div class="sum-row">
+              <div class="flex items-center gap-2 text-sm text-textMid/50"><i class="fa-solid fa-chair w-4 text-center text-xs" style="color:var(--green)"></i>Area</div>
+              <span class="text-sm font-semibold text-textDark" id="sumArea">Main Dining</span>
+            </div>
+            <div class="sum-row">
+              <div class="flex items-center gap-2 text-sm text-textMid/50"><i class="fa-solid fa-star w-4 text-center text-xs" style="color:var(--gold)"></i>Occasion</div>
+              <span class="text-sm font-semibold text-textDark" id="sumOccasion">None</span>
+            </div>
+          </div>
+
+          <div class="gold-line h-px my-5 opacity-30"></div>
+
+          <div class="mb-4">
+            <div class="flex justify-between text-[10px] font-bold uppercase tracking-[.15em] mb-2">
+              <span style="color:rgba(74,56,48,.4)">Progress</span>
+              <span id="stepPct" style="color:var(--green)">Step 1 of 4</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-borderSoft overflow-hidden">
+              <div id="progressBar" class="h-full rounded-full transition-all duration-500" style="background:var(--green);width:25%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 mt-5">
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-cream">
+              <i class="fa-solid fa-circle-info text-xs mt-0.5 flex-shrink-0" style="color:var(--gold)"></i>
+              <p class="text-xs leading-relaxed" style="color:rgba(74,56,48,.6)">Free cancellation up to 2 hours before your booking.</p>
+            </div>
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-cream">
+              <i class="fa-solid fa-circle-info text-xs mt-0.5 flex-shrink-0" style="color:var(--gold)"></i>
+              <p class="text-xs leading-relaxed" style="color:rgba(74,56,48,.6)">Tables are held for 15 minutes. Please arrive on time or call ahead.</p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-borderSoft/50">
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] mb-3" style="color:rgba(74,56,48,.4)">Prefer to Call?</p>
+            <a href="tel:+15559204200" class="flex items-center gap-3 p-3 rounded-xl border border-borderSoft bg-white hover:border-greenPrimary transition">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#fdf0ee">
+                <i class="fa-solid fa-phone text-xs" style="color:var(--green)"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-textDark text-xs">+1 (555) 920-4200</p>
+                <p class="text-[10px]" style="color:rgba(74,56,48,.4)">Mon–Sun · 10am–11pm</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer-bg">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 py-12 lg:py-16">
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 mb-10 lg:mb-12">
+      <div class="col-span-2 sm:col-span-1">
+        <span class="font-playfair text-2xl font-black text-white">Sav<span class="italic font-light text-greenPrimary">o</span>ria</span>
+        <p class="font-cormorant italic text-xs tracking-[.3em] uppercase mt-0.5 mb-4" style="color:rgba(184,150,62,.6)">Fine Dining</p>
+        <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,.4)">Where every dish tells a story of passion, craft, and the finest inggreenients.</p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-xs transition" style="color:rgba(255,255,255,.4)"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-xs transition" style="color:rgba(255,255,255,.4)"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-xs transition" style="color:rgba(255,255,255,.4)"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div>
+        <p class="text-[10px] uppercase tracking-[.25em] font-semibold mb-4 sm:mb-5" style="color:rgba(255,255,255,.7)">Navigation</p>
+        <ul class="space-y-3">
+          <li><a href="index.html"    class="text-sm hover:text-gold transition" style="color:rgba(255,255,255,.4)">Home</a></li>
+          <li><a href="category.html" class="text-sm hover:text-gold transition" style="color:rgba(255,255,255,.4)">Menu</a></li>
+          <li><a href="reserve.html"  class="text-sm" style="color:var(--gold)">Reserve</a></li>
+          <li><a href="contact.html"  class="text-sm hover:text-gold transition" style="color:rgba(255,255,255,.4)">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-[10px] uppercase tracking-[.25em] font-semibold mb-4 sm:mb-5" style="color:rgba(255,255,255,.7)">Hours</p>
+        <ul class="space-y-2">
+          <li class="text-sm" style="color:rgba(255,255,255,.4)">Mon–Fri · 12pm–10pm</li>
+          <li class="text-sm" style="color:rgba(255,255,255,.4)">Sat–Sun · 11am–11pm</li>
+          <li class="text-sm mt-3" style="color:rgba(255,255,255,.4)">Happy Hour · 4–6pm</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-[10px] uppercase tracking-[.25em] font-semibold mb-4 sm:mb-5" style="color:rgba(255,255,255,.7)">Contact</p>
+        <ul class="space-y-3">
+          <li class="text-sm" style="color:rgba(255,255,255,.4)">📍 42 West 58th St, New York</li>
+          <li class="text-sm" style="color:rgba(255,255,255,.4)">📞 +1 (555) 920-4200</li>
+          <li class="text-sm" style="color:rgba(255,255,255,.4)">✉️ hello@savoria.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gold-line h-px mb-6 opacity-20"></div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p class="text-xs" style="color:rgba(255,255,255,.3)">© 2025 Savoria Fine Dining. All rights reserved.</p>
+      <p class="font-cormorant italic text-sm" style="color:rgba(184,150,62,.4)">Where every dish tells a story</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-bottom-nav md:hidden">
+  <div class="nav-item" onclick="location.href='index.html'"><i class="fa-solid fa-house"></i><span>Home</span></div>
+  <div class="nav-item" onclick="location.href='category.html'"><i class="fa-solid fa-utensils"></i><span>Menu</span></div>
+  <div>
+    <div class="cart-fab" onclick="window.scrollTo({top:400,behavior:'smooth'})">
+      <i class="fa-regular fa-calendar-check" style="font-size:20px"></i>
+    </div>
+  </div>
+  <div class="nav-item" onclick="location.href='contact.html'"><i class="fa-solid fa-paper-plane"></i><span>Contact</span></div>
+  <div class="nav-item" onclick="location.href='profile.html'"><i class="fa-regular fa-circle-user"></i><span>Profile</span></div>
+</nav>
+ 
+
+<script src="/static/js/reserve.js"></script>
+</body>
+</html>
