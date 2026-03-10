@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Verdura — Menu</title>
+<title>Green Harvest</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant:ital,wght@1,300;1,400;1,500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="static/css/menu.css">
+
 <script>
 tailwind.config = {
   theme: {
@@ -31,6 +32,55 @@ tailwind.config = {
 };
 </script>
 
+<style>
+  /* Image container inside cards */
+  .card-img-wrap {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .menu-card:hover .card-img-wrap img {
+    transform: scale(1.06);
+  }
+  /* Drink card image */
+  .drink-img-wrap {
+    width: 100%;
+    height: 130px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .drink-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .drink-card:hover .drink-img-wrap img {
+    transform: scale(1.05);
+  }
+  /* Chef special image */
+  .chef-strip-img {
+    width: 220px;
+    height: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .chef-strip-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
 </head>
 <body class="font-dm">
 
@@ -40,10 +90,13 @@ tailwind.config = {
 <!-- ══ MOBILE MENU ══ -->
 <div id="mobileMenu">
   <div class="flex justify-between items-center mb-8">
-    <div>
-      <span class="font-playfair text-2xl font-black text-white tracking-tight">Ver<em class="font-light italic text-orange-400">d</em>ura</span>
-      <p class="font-cormorant italic text-xs tracking-widest uppercase mt-0.5" style="color:rgba(249,115,22,.5);">Fine Dining</p>
-    </div>
+     <div>
+          <a href="/index.html" style="display:flex;flex-direction:column;line-height:1;text-decoration:none;">
+            <span style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;letter-spacing:-0.02em;color:#1f3d2b;display:inline-block;">
+              Green<em style="font-weight:400;font-style:italic;color:#f39c12;margin-left:4px;">Harvest</em>
+            </span>
+          </a>
+        </div>
     <button onclick="toggleMenu()" class="w-9 h-9 rounded-full border border-white/20 text-white/50 hover:text-white flex items-center justify-center bg-transparent transition">✕</button>
   </div>
   <div style="height:1px;background:linear-gradient(90deg,rgba(30,122,60,.4),transparent);margin-bottom:24px;"></div>
@@ -66,11 +119,9 @@ tailwind.config = {
 <div id="cartModal">
   <div id="cartBackdrop" onclick="toggleCart()"></div>
   <div id="cartPanel">
-    <!-- drag handle mobile -->
     <div id="cartDragWrap" class="flex justify-center pt-3 pb-1 flex-shrink-0" style="display:none!important">
       <div class="w-10 h-1 rounded-full" style="background:var(--fog)"></div>
     </div>
-    <!-- header -->
     <div class="flex items-center justify-between px-6 py-4 border-b flex-shrink-0" style="border-color:var(--fog)">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--g50)">
@@ -85,7 +136,6 @@ tailwind.config = {
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
-    <!-- order type -->
     <div class="px-6 pt-4 flex-shrink-0">
       <div class="flex items-center gap-1 p-1 rounded-xl" style="background:var(--ivory);border:1px solid var(--fog)">
         <button id="dineBtn" onclick="setOrderType('dine')" class="flex-1 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wide transition-all" style="background:#fff;color:var(--g800);box-shadow:0 2px 8px rgba(0,0,0,.07);letter-spacing:.1em">
@@ -96,20 +146,17 @@ tailwind.config = {
         </button>
       </div>
     </div>
-    <!-- body -->
     <div class="flex-1 overflow-y-auto" id="cartBody">
       <div class="px-6 py-3 flex justify-between items-center">
         <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--ash)">Order Items</span>
         <span id="itemCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:var(--orange-faint);color:var(--orange);border:1px solid var(--orange-pale)">0 items</span>
       </div>
       <div id="cartItemsContainer"></div>
-      <!-- empty -->
       <div id="cartEmpty" class="px-6 py-12 text-center">
         <div class="text-5xl mb-4">🛒</div>
         <p class="font-playfair text-lg font-bold mb-1" style="color:var(--g900)">Your cart is empty</p>
         <p class="font-cormorant italic text-sm" style="color:var(--ash)">Add dishes from the menu to get started</p>
       </div>
-      <!-- upsell -->
       <div id="cartUpsell" class="mx-6 my-3 p-3 rounded-xl hidden" style="background:var(--g50);border:1px solid var(--greenPale,#d4f0de)">
         <p class="text-xs font-bold uppercase tracking-widest mb-2.5" style="color:var(--g800);letter-spacing:.22em"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-xs"></i> Pair it with</p>
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white" style="border:1px solid var(--fog)">
@@ -123,14 +170,12 @@ tailwind.config = {
           <button onclick="addToCart('Chianti Classico',18,'🍷')" class="flex-shrink-0 text-xs font-bold border px-3 py-2 rounded-full transition whitespace-nowrap" style="border-color:rgba(15,26,18,.2);color:var(--g900)">+ $18</button>
         </div>
       </div>
-      <!-- note -->
       <div id="cartNote" class="mx-6 my-3 hidden">
         <div class="flex items-start gap-2.5 rounded-xl px-3 py-2.5" style="background:var(--ivory);border:1px solid var(--fog)">
           <i class="fa-regular fa-note-sticky mt-0.5 flex-shrink-0" style="color:var(--g800);opacity:.7"></i>
           <textarea rows="2" placeholder="Allergies, preferences, or notes for the kitchen…" class="bg-transparent flex-1 outline-none text-xs resize-none leading-relaxed" style="font-family:'DM Sans',sans-serif;color:var(--text)"></textarea>
         </div>
       </div>
-      <!-- meta -->
       <div id="cartMeta" class="px-6 pb-4 hidden">
         <div class="flex gap-3">
           <div class="flex-1 flex items-center gap-2.5 p-3 rounded-xl" style="background:var(--ivory);border:1px solid var(--fog)">
@@ -144,8 +189,7 @@ tailwind.config = {
         </div>
       </div>
     </div>
-    <!-- footer -->
-    <div class="border-t bg-white px-6 pt-4 pb-5 flex-shrink-0 flex-shrink-0" style="border-color:var(--fog);box-shadow:0 -4px 20px rgba(0,0,0,.04)">
+    <div class="border-t bg-white px-6 pt-4 pb-5 flex-shrink-0" style="border-color:var(--fog);box-shadow:0 -4px 20px rgba(0,0,0,.04)">
       <div id="cartTotalsBlock" class="space-y-1.5 mb-3"></div>
       <div id="cartPayment" class="hidden items-center gap-2 mb-3 p-3 rounded-xl" style="background:var(--ivory);border:1px solid var(--fog)">
         <i class="fa-regular fa-credit-card text-sm" style="color:var(--ash)"></i>
@@ -177,10 +221,13 @@ tailwind.config = {
 <!-- ══ DESKTOP NAVBAR ══ -->
 <nav id="navbar">
   <div class="flex items-center justify-between h-[72px] px-8 max-w-[1280px] mx-auto gap-8">
-    <a href="index.html" class="flex flex-col leading-none no-underline flex-shrink-0">
-      <span class="font-playfair text-2xl font-black tracking-tight" style="color:var(--g900)">Ver<em class="font-light italic" style="color:var(--orange)">d</em>ura</span>
-      <span class="font-cormorant italic text-xs uppercase tracking-widest" style="color:var(--g800);opacity:.8;letter-spacing:.35em;">Fine Dining</span>
-    </a>
+     <div>
+          <a href="/index.html" style="display:flex;flex-direction:column;line-height:1;text-decoration:none;">
+            <span style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;letter-spacing:-0.02em;color:#1f3d2b;display:inline-block;">
+              Green<em style="font-weight:400;font-style:italic;color:#f39c12;margin-left:4px;">Harvest</em>
+            </span>
+          </a>
+        </div>
     <ul class="hidden md:flex items-center gap-1 list-none">
       <li><a href="index.html" class="nav-link-item text-xs font-medium uppercase tracking-widest px-3 py-2 rounded-lg no-underline transition" style="color:var(--stone)">Home</a></li>
       <li><a href="menu.html" class="nav-link-item text-xs font-medium uppercase tracking-widest px-3 py-2 rounded-lg no-underline transition" style="color:var(--g800);background:var(--g50)">Menu</a></li>
@@ -215,12 +262,12 @@ tailwind.config = {
     <span class="font-cormorant italic" style="font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(249,115,22,.6)">Fine Dining</span>
   </a>
   <div class="flex items-center gap-2">
-    <button onclick="toggleMenu()" class="w-9 h-9 rounded-xl flex items-center justify-center border-none" style="background:var(--g50);color:var(--g800)">
-      <i class="fa-solid fa-bars text-sm"></i>
-    </button>
     <button onclick="toggleCart()" class="w-9 h-9 rounded-xl flex items-center justify-center relative border-none" style="background:var(--g50);color:var(--g800)">
       <i class="fa-solid fa-cart-shopping text-sm"></i>
       <span id="mobCartBadge" class="absolute -top-1 -right-1 w-4 h-4 text-white font-bold rounded-full items-center justify-center hidden" style="background:var(--orange);font-size:.55rem">0</span>
+    </button>
+    <button onclick="toggleMenu()" class="w-9 h-9 rounded-xl flex items-center justify-center border-none" style="background:var(--g50);color:var(--g800)">
+      <i class="fa-solid fa-bars text-sm"></i>
     </button>
   </div>
 </div>
@@ -228,15 +275,13 @@ tailwind.config = {
 <main>
 <!-- ══ HERO ══ -->
 <section id="hero" class="pt-[72px] relative overflow-hidden">
-  <!-- desktop bg rings -->
   <div class="absolute hidden md:block pointer-events-none" style="right:-150px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;border:1px solid rgba(30,122,60,.07)"></div>
   <div class="absolute hidden md:block pointer-events-none" style="right:-300px;top:50%;transform:translateY(-50%);width:900px;height:900px;border-radius:50%;border:1px solid rgba(30,122,60,.04)"></div>
 
   <div class="max-w-[1280px] mx-auto px-5 md:px-10 py-10 md:py-16 anim-1">
-    <!-- eyebrow -->
     <div class="flex items-center gap-2 mb-5">
       <div class="w-1.5 h-1.5 rounded-full" style="background:var(--g800);animation:shimmer 1.8s infinite"></div>
-      <span class="text-xs font-semibold uppercase tracking-widest md:text-greenMid" style="color:rgba(255,255,255,.8)" id="heroEyebrow">Verdura · New York City</span>
+      <span class="text-xs font-semibold uppercase tracking-widest md:text-greenMid" style="color:rgba(255,255,255,.8)" id="heroEyebrow">Green Harvest · New York City</span>
     </div>
     <h1 class="font-playfair font-light leading-tight mb-4 anim-2" style="font-size:clamp(2.6rem,6vw,5rem);color:inherit" id="heroH1">
       Our <em class="italic" id="heroEm">Menu</em>
@@ -244,7 +289,6 @@ tailwind.config = {
     <p class="font-cormorant italic leading-relaxed mb-8 anim-3" style="font-size:clamp(.9rem,1.5vw,1.1rem);max-width:540px;color:inherit" id="heroDesc">
       Every dish is a canvas. Chef Marco curates each recipe with seasonal produce and 20 years of culinary mastery.
     </p>
-    <!-- stats -->
     <div class="flex gap-0 pt-6 anim-3" id="heroStats" style="border-top:1px solid rgba(30,122,60,.15)">
       <div class="flex-1 pr-6 relative" style="border-right:1px solid rgba(30,122,60,.12)">
         <p class="font-playfair font-bold leading-none" style="font-size:clamp(1.8rem,3vw,2.4rem);color:inherit" id="stat1">80+</p>
@@ -269,7 +313,6 @@ tailwind.config = {
 <!-- ══ STICKY FILTER ══ -->
 <div id="stickyFilter">
   <div class="max-w-[1280px] mx-auto px-5 md:px-10">
-    <!-- Desktop tabs -->
     <div class="hidden md:flex items-center gap-2 py-3 overflow-x-auto scroll-hide" id="desktopFilterRow">
       <button class="filter-tab active" onclick="filterMenu('all',this)">All Items</button>
       <button class="filter-tab" onclick="filterMenu('starters',this)">Starters</button>
@@ -292,7 +335,6 @@ tailwind.config = {
         </select>
       </div>
     </div>
-    <!-- Mobile filter -->
     <div class="flex md:hidden items-center gap-2 py-2.5 overflow-x-auto scroll-hide" id="mobileFilterRow">
       <button class="m-filter active" onclick="filterMenu('all',this)">All</button>
       <button class="m-filter" onclick="filterMenu('starters',this)">Starters</button>
@@ -302,7 +344,6 @@ tailwind.config = {
       <button class="m-filter" onclick="filterMenu('desserts',this)">Desserts</button>
       <button class="m-filter" onclick="filterMenu('drinks',this)">Drinks</button>
     </div>
-    <!-- Search result bar -->
     <div id="searchBar" class="hidden items-center gap-2 py-2 text-xs border-t" style="border-color:var(--border);color:var(--stone)">
       <i class="fa-solid fa-magnifying-glass text-xs" style="color:var(--g800)"></i>
       <span id="searchResultText">0 results</span>
@@ -328,6 +369,10 @@ tailwind.config = {
               <i class="fa-solid fa-plus text-xs"></i> Add to Order
             </button>
           </div>
+        </div>
+        <!-- Chef special image -->
+        <div class="chef-strip-img hidden md:block">
+          <img src="./assests/f2.png" alt="Wagyu Tenderloin" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem\'>🥩</div>'"/>
         </div>
         <div class="flex items-center gap-2">
           <div class="rating-badge" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.9)">
@@ -357,20 +402,22 @@ tailwind.config = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 menu-grid-inner">
 
+        <!-- Card 1 -->
         <div class="menu-card" data-price="18" data-rating="4.7" data-search="burrata heirloom tomatoes basil vegetarian dairy" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#d4f5df,#a8e8c0)">
-            <div class="card-img-inner">🥗</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Burrata & Heirloom Tomatoes" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#d4f5df,#a8e8c0);font-size:5rem\'>🥗</div>'"/>
+            </div>
             <div class="absolute top-3 left-3 flex gap-1.5"><span class="tag tag-veg">Vegetarian</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.7</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--g800);
-              letter-spacing:.14em">Starter</span><span class="text-xs" style="color:var(--orange)">
-              ★★★★★</span></div>
-            <h3 class="font-playfair font-bold text-lg leading-tight mb-1.5"
-             style="color:var(--g900)">Burrata & Heirloom Tomatoes</h3>
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--g800);letter-spacing:.14em">Starter</span>
+              <span class="text-xs" style="color:var(--orange)">★★★★★</span>
+            </div>
+            <h3 class="font-playfair font-bold text-lg leading-tight mb-1.5" style="color:var(--g900)">Burrata & Heirloom Tomatoes</h3>
             <p class="font-cormorant italic text-sm leading-relaxed mb-3" style="color:var(--stone)">Fresh burrata · heirloom tomatoes · basil oil</p>
             <div class="flex gap-1.5 mb-4"><span class="allergen">🥛 Dairy</span><span class="allergen">🌿 GF</span></div>
             <div class="flex items-center justify-between pt-4" style="border-top:1px solid var(--fog)">
@@ -380,9 +427,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 2 -->
         <div class="menu-card" data-price="24" data-rating="4.8" data-search="tuna tartare yellowfin sesame avocado ponzu fish" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">
-            <div class="card-img-inner">🐟</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Tuna Tartare" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fef3c7,#fde68a);font-size:5rem\'>🐟</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-orange">Popular</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.8</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -399,9 +449,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 3 -->
         <div class="menu-card" data-price="16" data-rating="4.6" data-search="tom yum soup lemongrass galangal tiger prawns spicy shellfish" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">
-            <div class="card-img-inner">🍜</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Tom Yum Soup" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#dbeafe,#bfdbfe);font-size:5rem\'>🍜</div>'"/>
+            </div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.6</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
           </div>
@@ -427,9 +480,12 @@ tailwind.config = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 menu-grid-inner">
 
+        <!-- Card 4 -->
         <div class="menu-card" data-price="28" data-rating="4.8" data-search="tagliatelle ragu pasta beef parmigiano italian gluten dairy" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#ffe4e6,#fecdd3)">
-            <div class="card-img-inner">🍝</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Tagliatelle al Ragù" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#ffe4e6,#fecdd3);font-size:5rem\'>🍝</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-orange">Popular</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.8</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -446,9 +502,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 5 -->
         <div class="menu-card" data-price="32" data-rating="4.9" data-search="black truffle risotto carnaroli parmigiano vegetarian dairy" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)">
-            <div class="card-img-inner">🍚</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Black Truffle Risotto" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#f0fdf4,#bbf7d0);font-size:5rem\'>🍚</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-green">Chef's Pick</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.9</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -465,9 +524,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 6 -->
         <div class="menu-card" data-price="26" data-rating="4.7" data-search="spaghetti carbonara guanciale egg pecorino black pepper gluten" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fdf4ff,#e9d5ff)">
-            <div class="card-img-inner">🍝</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Spaghetti alla Carbonara" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fdf4ff,#e9d5ff);font-size:5rem\'>🍝</div>'"/>
+            </div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.7</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
           </div>
@@ -493,9 +555,12 @@ tailwind.config = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 menu-grid-inner">
 
+        <!-- Card 7 -->
         <div class="menu-card" data-price="48" data-rating="4.9" data-search="bistecca fiorentina t-bone steak rosemary butter beef italian" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fee2e2,#fca5a5)">
-            <div class="card-img-inner">🥩</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Bistecca Fiorentina" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fee2e2,#fca5a5);font-size:5rem\'>🥩</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-green">Signature</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.9</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -512,9 +577,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 8 -->
         <div class="menu-card" data-price="38" data-rating="4.8" data-search="confit duck leg cherry jus celeriac puree poultry french" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">
-            <div class="card-img-inner">🍗</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Confit Duck Leg" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fef3c7,#fde68a);font-size:5rem\'>🍗</div>'"/>
+            </div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.8</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
           </div>
@@ -530,9 +598,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 9 -->
         <div class="menu-card" data-price="42" data-rating="4.7" data-search="rack lamb provencal herb crusted ratatouille jus gluten" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#ecfdf5,#a7f3d0)">
-            <div class="card-img-inner">🍖</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Rack of Lamb Provençal" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#ecfdf5,#a7f3d0);font-size:5rem\'>🍖</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-new">New</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.7</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -559,9 +630,12 @@ tailwind.config = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 menu-grid-inner">
 
+        <!-- Card 10 -->
         <div class="menu-card" data-price="44" data-rating="4.9" data-search="butter poached lobster maine beurre blanc tarragon asparagus crustacean dairy" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fff7ed,#fed7aa)">
-            <div class="card-img-inner">🦞</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Butter-Poached Lobster" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fff7ed,#fed7aa);font-size:5rem\'>🦞</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-orange">Premium</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.9</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -578,9 +652,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 11 -->
         <div class="menu-card" data-price="36" data-rating="4.8" data-search="pan seared sea bass chilean lemon beurre blanc fennel fish dairy" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#dbeafe,#93c5fd)">
-            <div class="card-img-inner">🐠</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Pan-Seared Sea Bass" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#dbeafe,#93c5fd);font-size:5rem\'>🐠</div>'"/>
+            </div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.8</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
           </div>
@@ -596,9 +673,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 12 -->
         <div class="menu-card" data-price="22" data-rating="4.6" data-search="seared scallops diver cauliflower capers molluscs seafood" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#f0fdf4,#86efac)">
-            <div class="card-img-inner">🦪</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Seared Scallops" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#f0fdf4,#86efac);font-size:5rem\'>🦪</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-green">Popular</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.6</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -625,9 +705,12 @@ tailwind.config = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 menu-grid-inner">
 
+        <!-- Card 13 -->
         <div class="menu-card" data-price="14" data-rating="4.7" data-search="panna cotta vanilla bean wild berry coulis mint dairy vegetarian" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fdf4ff,#e9d5ff)">
-            <div class="card-img-inner">🍮</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Panna Cotta" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fdf4ff,#e9d5ff);font-size:5rem\'>🍮</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-new">New</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.7</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -644,9 +727,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 14 -->
         <div class="menu-card" data-price="16" data-rating="4.9" data-search="chocolate souffle valrhona dark creme anglaise dairy eggs gluten" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#292524,#57534e)">
-            <div class="card-img-inner">🍫</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Chocolate Soufflé" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#292524,#57534e);font-size:5rem\'>🍫</div>'"/>
+            </div>
             <div class="absolute top-3 left-3"><span class="tag tag-green">Chef's Pick</span></div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.9</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
@@ -663,9 +749,12 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- Card 15 -->
         <div class="menu-card" data-price="12" data-rating="4.6" data-search="tiramisu savoiardi espresso mascarpone cocoa dairy eggs italian" onclick="openQuick(this)">
-          <div class="relative overflow-hidden h-48" style="background:linear-gradient(135deg,#fef3c7,#fcd34d)">
-            <div class="card-img-inner">☕</div>
+          <div class="relative overflow-hidden h-48">
+            <div class="card-img-wrap">
+              <img src="./assests/f2.png" alt="Classic Tiramisù" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#fef3c7,#fcd34d);font-size:5rem\'>☕</div>'"/>
+            </div>
             <div class="absolute top-3 right-3"><div class="rating-badge"><i class="fa-solid fa-star text-xs" style="color:var(--orange)"></i> 4.6</div></div>
             <button class="fav-btn" onclick="event.stopPropagation();toggleFav(this)">🤍</button>
           </div>
@@ -690,10 +779,59 @@ tailwind.config = {
         <h3 class="font-playfair font-light whitespace-nowrap" style="font-size:1.75rem;color:var(--g900)">Drinks</h3>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="drink-card"><span class="text-4xl mb-3 block">🍷</span><div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Chianti Classico</div><div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">2018 · Tuscany · 750ml</div><div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)"><span class="font-playfair font-bold text-xl" style="color:var(--g900)">$18</span><button class="drink-add" onclick="addToCart('Chianti Classico',18,'🍷')">Add</button></div></div>
-        <div class="drink-card"><span class="text-4xl mb-3 block">🍊</span><div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Aperol Spritz</div><div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">Prosecco · Aperol · orange</div><div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)"><span class="font-playfair font-bold text-xl" style="color:var(--g900)">$14</span><button class="drink-add" onclick="addToCart('Aperol Spritz',14,'🍊')">Add</button></div></div>
-        <div class="drink-card"><span class="text-4xl mb-3 block">🍸</span><div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Classic Negroni</div><div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">Gin · Campari · vermouth</div><div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)"><span class="font-playfair font-bold text-xl" style="color:var(--g900)">$16</span><button class="drink-add" onclick="addToCart('Classic Negroni',16,'🍸')">Add</button></div></div>
-        <div class="drink-card"><span class="text-4xl mb-3 block">💧</span><div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Still / Sparkling</div><div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">San Pellegrino · 500ml</div><div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)"><span class="font-playfair font-bold text-xl" style="color:var(--g900)">$4</span><button class="drink-add" onclick="addToCart('Sparkling Water',4,'💧')">Add</button></div></div>
+
+        <!-- Drink 1 -->
+        <div class="drink-card">
+          <div class="drink-img-wrap">
+            <img src="./assests/f2.png" alt="Chianti Classico" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:130px;font-size:3.5rem\'>🍷</div>'"/>
+          </div>
+          <div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Chianti Classico</div>
+          <div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">2018 · Tuscany · 750ml</div>
+          <div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)">
+            <span class="font-playfair font-bold text-xl" style="color:var(--g900)">$18</span>
+            <button class="drink-add" onclick="addToCart('Chianti Classico',18,'🍷')">Add</button>
+          </div>
+        </div>
+
+        <!-- Drink 2 -->
+        <div class="drink-card">
+          <div class="drink-img-wrap">
+            <img src="./assests/f2.png" alt="Aperol Spritz" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:130px;font-size:3.5rem\'>🍊</div>'"/>
+          </div>
+          <div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Aperol Spritz</div>
+          <div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">Prosecco · Aperol · orange</div>
+          <div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)">
+            <span class="font-playfair font-bold text-xl" style="color:var(--g900)">$14</span>
+            <button class="drink-add" onclick="addToCart('Aperol Spritz',14,'🍊')">Add</button>
+          </div>
+        </div>
+
+        <!-- Drink 3 -->
+        <div class="drink-card">
+          <div class="drink-img-wrap">
+            <img src="./assests/f2.png" alt="Classic Negroni" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:130px;font-size:3.5rem\'>🍸</div>'"/>
+          </div>
+          <div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Classic Negroni</div>
+          <div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">Gin · Campari · vermouth</div>
+          <div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)">
+            <span class="font-playfair font-bold text-xl" style="color:var(--g900)">$16</span>
+            <button class="drink-add" onclick="addToCart('Classic Negroni',16,'🍸')">Add</button>
+          </div>
+        </div>
+
+        <!-- Drink 4 -->
+        <div class="drink-card">
+          <div class="drink-img-wrap">
+            <img src="./assests/f2.png" alt="Still / Sparkling" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:130px;font-size:3.5rem\'>💧</div>'"/>
+          </div>
+          <div class="font-playfair font-bold text-base mb-1" style="color:var(--g900)">Still / Sparkling</div>
+          <div class="font-cormorant italic text-sm mb-4" style="color:var(--ash)">San Pellegrino · 500ml</div>
+          <div class="flex items-center justify-between pt-3" style="border-top:1px solid var(--fog)">
+            <span class="font-playfair font-bold text-xl" style="color:var(--g900)">$4</span>
+            <button class="drink-add" onclick="addToCart('Sparkling Water',4,'💧')">Add</button>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -724,7 +862,7 @@ tailwind.config = {
 
 </div><!-- /mainContent -->
 
-<!-- ── FOOTER (desktop only) ── -->
+<!-- ── FOOTER ── -->
 <footer class="hidden md:block" style="background:var(--g900)">
   <div class="max-w-[1280px] mx-auto px-10 py-16">
     <div class="grid grid-cols-4 gap-10 mb-12">
@@ -803,9 +941,7 @@ tailwind.config = {
 </nav>
 
 <script>
-/* ══════════════════════════
-   HERO — adaptive colours
-══════════════════════════ */
+/* ══ HERO adaptive colours ══ */
 function adaptHero(){
   const isMob = window.innerWidth < 768;
   const h1 = document.getElementById('heroH1');
@@ -818,37 +954,25 @@ function adaptHero(){
     if(em) em.style.color='#6dd98a';
     if(desc) desc.style.color='rgba(255,255,255,.7)';
     if(eyebrow) eyebrow.style.color='rgba(255,255,255,.8)';
-    document.querySelectorAll('#heroStats .stat-num, #heroStats .stat-lbl').forEach(el=>{
-      el.style.color = el.classList.contains('stat-lbl') ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.95)';
-    });
     if(stats) stats.style.borderTopColor='rgba(255,255,255,.15)';
   } else {
     if(h1) h1.style.color='var(--g900)';
     if(em) em.style.color='var(--orange)';
     if(desc) desc.style.color='var(--stone)';
     if(eyebrow) eyebrow.style.color='var(--g800)';
-    document.querySelectorAll('#heroStats > div').forEach(d=>{
-      d.querySelectorAll('p').forEach((p,i)=>{
-        p.style.color = i===0 ? 'var(--g900)' : 'var(--ash)';
-      });
-    });
     if(stats) stats.style.borderTopColor='rgba(30,122,60,.12)';
   }
 }
 adaptHero();
 window.addEventListener('resize', adaptHero);
 
-/* ══════════════════════════
-   NAVBAR SCROLL
-══════════════════════════ */
+/* ══ NAVBAR SCROLL ══ */
 window.addEventListener('scroll',()=>{
   const n = document.getElementById('navbar');
   if(n) n.classList.toggle('scrolled', scrollY > 30);
 });
 
-/* ══════════════════════════
-   CART STATE
-══════════════════════════ */
+/* ══ CART STATE ══ */
 let cart = [];
 
 function addToCart(name, price, emoji='🍽️'){
@@ -866,14 +990,10 @@ function changeQty(idx, d){
   renderCart();
 }
 
-/* ══════════════════════════
-   RENDER CART
-══════════════════════════ */
+/* ══ RENDER CART ══ */
 function renderCart(){
   const total = cart.reduce((s,i)=>s+i.qty,0);
   const sub   = cart.reduce((s,i)=>s+i.price*i.qty,0);
-
-  // badges
   ['cartBadge','mobCartBadge'].forEach(id=>{
     const el = document.getElementById(id);
     if(!el) return;
@@ -882,10 +1002,8 @@ function renderCart(){
   });
   const bn = document.getElementById('bnCartBadge');
   if(bn){ bn.textContent=total; bn.style.display=total>0?'flex':'none'; }
-
   const icb = document.getElementById('itemCountBadge');
   if(icb) icb.textContent = total+' item'+(total!==1?'s':'');
-
   const empty   = document.getElementById('cartEmpty');
   const cont    = document.getElementById('cartItemsContainer');
   const upsell  = document.getElementById('cartUpsell');
@@ -894,7 +1012,6 @@ function renderCart(){
   const payment = document.getElementById('cartPayment');
   const confirm = document.getElementById('cartConfirmBtn');
   const totals  = document.getElementById('cartTotalsBlock');
-
   if(!cart.length){
     if(empty)   empty.style.display='block';
     if(cont)    cont.innerHTML='';
@@ -906,22 +1023,17 @@ function renderCart(){
     if(totals)  totals.innerHTML='';
     return;
   }
-
   if(empty)   empty.style.display='none';
   if(upsell)  upsell.classList.remove('hidden');
   if(note)    note.classList.remove('hidden');
   if(meta)    meta.classList.remove('hidden');
-  if(payment) payment.style.display='flex';
-  if(payment) payment.classList.remove('hidden');
+  if(payment) { payment.style.display='flex'; payment.classList.remove('hidden'); }
   if(confirm){
     confirm.disabled=false;
     confirm.style.background='var(--g900)';
     confirm.style.color='#fff';
     confirm.style.boxShadow='0 4px 20px rgba(15,26,18,.2)';
-    confirm.onmouseenter=()=>confirm.style.background='var(--inkMid,#1c2e20)';
-    confirm.onmouseleave=()=>confirm.style.background='var(--g900)';
   }
-
   if(cont) cont.innerHTML = cart.map((item,i)=>`
     <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 24px;border-bottom:1px solid rgba(221,238,226,.5);">
       <div style="width:56px;height:56px;border-radius:12px;background:var(--ivory);border:1px solid var(--fog);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;">${item.emoji}</div>
@@ -946,7 +1058,6 @@ function renderCart(){
       </div>
     </div>
   `).join('');
-
   const svc  = sub * 0.10;
   const tax  = sub * 0.08875;
   const grand = sub + svc + tax;
@@ -961,9 +1072,7 @@ function renderCart(){
   `;
 }
 
-/* ══════════════════════════
-   TOAST
-══════════════════════════ */
+/* ══ TOAST ══ */
 let toastTimer;
 function showToast(name){
   const t = document.getElementById('cart-toast');
@@ -973,9 +1082,7 @@ function showToast(name){
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
 }
 
-/* ══════════════════════════
-   CART PANEL
-══════════════════════════ */
+/* ══ CART PANEL ══ */
 let cartOpen = false;
 function toggleCart(){
   cartOpen = !cartOpen;
@@ -988,9 +1095,7 @@ function toggleCart(){
   if(dw) dw.style.display = (cartOpen && window.innerWidth<768) ? 'flex' : 'none';
 }
 
-/* ══════════════════════════
-   ORDER TYPE
-══════════════════════════ */
+/* ══ ORDER TYPE ══ */
 function setOrderType(type){
   const d = document.getElementById('dineBtn');
   const t = document.getElementById('takeBtn');
@@ -1006,24 +1111,25 @@ function setOrderType(type){
   }
 }
 
-/* ══════════════════════════
-   QUICK VIEW
-══════════════════════════ */
+/* ══ QUICK VIEW ══ */
 function openQuick(card){
   const name     = card.querySelector('h3')?.textContent || '';
   const desc     = card.querySelector('.font-cormorant')?.textContent || '';
   const priceEl  = card.querySelector('.font-playfair.font-bold.text-xl');
   const price    = priceEl ? priceEl.textContent : '$0';
-  const emojiEl  = card.querySelector('.card-img-inner');
-  const emoji    = emojiEl ? emojiEl.textContent.trim() : '🍽️';
-  const bg       = card.querySelector('.relative.overflow-hidden')?.style.background || 'var(--g50)';
+  const imgSrc   = card.querySelector('.card-img-wrap img')?.src || '';
+  const emoji    = card.querySelector('.card-img-wrap img') ? '' : (card.querySelector('.card-img-inner')?.textContent.trim() || '🍽️');
+  const bg       = 'var(--ivory)';
   const tags     = [...card.querySelectorAll('.absolute.top-3.left-3 .tag')].map(t=>t.outerHTML).join('');
   const allergs  = [...card.querySelectorAll('.allergen')].map(a=>a.outerHTML).join('');
   const pNum     = parseFloat(price.replace(/[^0-9.]/g,'')) || 0;
+  const imgHtml  = imgSrc
+    ? `<img src="${imgSrc}" alt="${name}" style="width:100%;height:100%;object-fit:cover;"/>`
+    : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:7rem">${emoji}</div>`;
 
   document.getElementById('quickPanel').innerHTML = `
-    <div style="height:220px;position:relative;overflow:hidden;border-radius:20px 20px 0 0;background:${bg}">
-      <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:7rem">${emoji}</div>
+    <div style="height:260px;position:relative;overflow:hidden;border-radius:20px 20px 0 0;background:${bg}">
+      ${imgHtml}
       <button onclick="closeQuick()" style="position:absolute;top:.75rem;right:.75rem;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;">✕</button>
     </div>
     <div style="padding:1.75rem">
@@ -1033,9 +1139,8 @@ function openQuick(card){
       <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.25rem">${allergs}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem;border-top:1px solid var(--fog)">
         <span style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--g900)">${price}</span>
-        <button onclick="addToCart('${name.replace(/'/g,"\\'")}',${pNum},'${emoji}');closeQuick();"
-          style="display:flex;align-items:center;gap:.5rem;background:var(--g900);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.8rem 1.75rem;border-radius:8px;border:none;cursor:pointer;transition:all .3s"
-          onmouseover="this.style.background='var(--g800)'" onmouseout="this.style.background='var(--g900)'">
+        <button onclick="addToCart('${name.replace(/'/g,"\\'")}',${pNum},'🍽️');closeQuick();"
+          style="display:flex;align-items:center;gap:.5rem;background:var(--g900);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.8rem 1.75rem;border-radius:8px;border:none;cursor:pointer;transition:all .3s">
           <i class="fa-solid fa-plus text-xs"></i> Add to Order
         </button>
       </div>
@@ -1051,9 +1156,7 @@ function closeQuick(){
   document.getElementById('overlay').classList.remove('active');
 }
 
-/* ══════════════════════════
-   MOBILE MENU
-══════════════════════════ */
+/* ══ MOBILE MENU ══ */
 function toggleMenu(){
   const m = document.getElementById('mobileMenu');
   const o = document.getElementById('overlay');
@@ -1062,9 +1165,7 @@ function toggleMenu(){
   o.classList.toggle('active', open);
 }
 
-/* ══════════════════════════
-   CLOSE ALL
-══════════════════════════ */
+/* ══ CLOSE ALL ══ */
 function closeAll(){
   document.getElementById('quickModal').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
@@ -1073,11 +1174,8 @@ function closeAll(){
   document.body.style.overflow='';
 }
 
-/* ══════════════════════════
-   FILTER
-══════════════════════════ */
+/* ══ FILTER ══ */
 function filterMenu(cat, btn){
-  // sync all buttons
   document.querySelectorAll('.filter-tab,.m-filter').forEach(b=>{
     const t = b.textContent.trim().toLowerCase();
     const match = cat==='all'
@@ -1090,16 +1188,11 @@ function filterMenu(cat, btn){
   });
 }
 
-/* ══════════════════════════
-   SEARCH
-══════════════════════════ */
+/* ══ SEARCH ══ */
 function handleSearch(val){
   const q = val.trim().toLowerCase();
   const dw = document.getElementById('deskSearchWrap');
   if(dw) dw.classList.toggle('has-val', !!q);
-  const other = document.getElementById(val===document.getElementById('deskSearch')?.value?'mobSearch':'deskSearch');
-  if(other && other.value !== val) other.value = val;
-
   if(!q){
     document.querySelectorAll('[data-category],.menu-card').forEach(el=>el.style.display='');
     document.getElementById('noResults').classList.remove('show');
@@ -1126,16 +1219,15 @@ function handleSearch(val){
   document.getElementById('searchResultText').textContent=`${total} result${total!==1?'s':''} for "${val}"`;
 }
 function clearSearch(){
-  ['deskSearch'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  const e = document.getElementById('deskSearch');
+  if(e) e.value='';
   document.getElementById('deskSearchWrap')?.classList.remove('has-val');
   document.querySelectorAll('[data-category],.menu-card').forEach(el=>el.style.display='');
   document.getElementById('noResults').classList.remove('show');
   document.getElementById('searchBar').style.display='none';
 }
 
-/* ══════════════════════════
-   SORT
-══════════════════════════ */
+/* ══ SORT ══ */
 function sortMenu(val){
   document.querySelectorAll('[data-category]').forEach(sec=>{
     const inner = sec.querySelector('.menu-grid-inner');
@@ -1151,9 +1243,7 @@ function sortMenu(val){
   });
 }
 
-/* ══════════════════════════
-   FAV + REVEAL
-══════════════════════════ */
+/* ══ FAV + REVEAL ══ */
 function toggleFav(btn){ btn.textContent = btn.textContent==='🤍'?'❤️':'🤍'; }
 
 const obs = new IntersectionObserver(entries=>{
@@ -1161,9 +1251,7 @@ const obs = new IntersectionObserver(entries=>{
 },{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-/* ══════════════════════════
-   MOBILE: horizontal scroll for menu-grid-inner
-══════════════════════════ */
+/* ══ MOBILE: horizontal scroll ══ */
 function adaptMobileGrid(){
   const isMob = window.innerWidth < 768;
   document.querySelectorAll('.menu-grid-inner').forEach(g=>{
@@ -1191,9 +1279,7 @@ function adaptMobileGrid(){
 adaptMobileGrid();
 window.addEventListener('resize',()=>{ adaptHero(); adaptMobileGrid(); });
 
-/* ══════════════════════════
-   INIT
-══════════════════════════ */
+/* ══ INIT ══ */
 document.addEventListener('DOMContentLoaded', ()=>{ renderCart(); });
 </script>
 </body>
